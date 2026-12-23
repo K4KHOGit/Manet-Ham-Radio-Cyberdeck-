@@ -8,6 +8,8 @@ A 3D-printed handheld case for a Raspberry Pi 4 mesh-radio node: tall body, 7-in
 
 **Status: Draft 7 prototype.** The meshes are watertight and were checked digitally. A unit has been built and runs (pictured), but detailed fit, strength, heat and weather results are not recorded yet.
 
+**Building one?** Start with the [parts list](PARTS.md). It is still being updated.
+
 ## What to print
 
 Files are in `stl/print/`, already turned to print orientation. Print one of each, except the splice strip.
@@ -42,6 +44,8 @@ PLA+ is for prototypes only. Use PETG or ASA outdoors or in a hot car.
 ## Assembly
 
 The shell halves are permanently bonded with two internal splice strips. Dry-fit everything first, with the battery out. Read [the joint and assembly notes](docs/draft6_joint_and_assembly.md) before gluing.
+
+Electronics, antennas, cables and optional gear are in the [full parts list](PARTS.md).
 
 Hardware: 18 M3 x 5 heat-set inserts (4.0 mm bore), M3 socket screws, M2.5 self-tappers, three SMA bulkheads, a GPS puck, IP67 USB-A, RJ45 and USB-C bulkheads, and a 12 mm button.
 
