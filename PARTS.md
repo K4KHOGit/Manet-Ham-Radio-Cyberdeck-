@@ -30,7 +30,7 @@ Never transmit on LoRa without its antenna connected.
 
 | Qty | Part | Status |
 |---|---|---|
-| 3 (two 2-packs) | onelinkmore SMA female-to-female waterproof bulkhead adapter, 50 ohm, with O-ring | Confirmed; fit in the cap's 6.4 mm holes to confirm |
+| 3 (two 2-packs) | onelinkmore SMA female-to-female waterproof bulkhead adapter, 50 ohm, with O-ring | Confirmed; the cap's 6.4 mm holes had to be drilled out to fit (final size to confirm) |
 | 1 pack of 5 | Superbat SMA male-to-male jumper, 6 inch, RG316 | Confirmed; number used to confirm |
 
 Check SMA versus RP-SMA before connecting Wi-Fi parts. They screw together but do not make a proper connection.

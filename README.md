@@ -67,6 +67,7 @@ python ../scripts/base3.py
 
 ## Known issues and next steps
 
+- The antenna cap's 6.4 mm holes are too small for the waterproof SMA bulkheads in the [parts list](PARTS.md). They had to be drilled out on the first build. Measure your connectors before drilling
 - Space is tight for multi-port USB-A and Ethernet
 - Considering a taller lower body and a base 1-2 mm wider
 - The base needs magnets or another mount to hold the Discovery+
