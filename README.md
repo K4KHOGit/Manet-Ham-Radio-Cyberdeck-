@@ -72,3 +72,7 @@ python ../scripts/base3.py
 - **Draft 7:** antenna cap bosses reinforced to close side openings
 - **Draft 6:** shell split at 100 mm and joined with splice strips
 - **Draft 5:** original one-piece shell
+
+## License
+
+© 2026 K4KHO. Licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). You may share and adapt this work, including commercially, if you credit K4KHO, link to the license and note any changes. Full text: [LICENSE](LICENSE).
