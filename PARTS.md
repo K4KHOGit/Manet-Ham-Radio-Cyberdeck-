@@ -13,7 +13,7 @@ What goes inside the case and what connects to it. This list is still being upda
 | 1 | [Sequent Microsystems Smart Fan HAT](https://sequentmicrosystems.com/products/smart-fan-hat-for-raspberry-pi) V6.1 | 40 x 40 x 10 mm, 6 CFM fan; runs from the Pi's 5 V | Confirmed |
 | 1 | ALFA AWUS036ACM USB 3.0 Wi-Fi adapter | Dual-band AC1200 (2.4/5 GHz), comes with two 5 dBi antennas | Confirmed |
 | 1 | [Raspberry Pi Camera Module 2 NoIR](https://www.raspberrypi.com/products/pi-noir-camera-v2/) | 8 MP, IMX219 | To confirm; mount files coming later |
-| 1 | microSD card | Size and brand | To confirm |
+| 1 | SanDisk microSD card, 64 GB | Operating system and storage | Confirmed |
 
 ## Antennas
 
