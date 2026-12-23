@@ -1,0 +1,13 @@
+MANET V3 Draft 7 — corrected antenna cap / Centauri Carbon
+
+REPLACES ONLY MANET_V3_cap_PRINT.stl from Draft 6. Do not print both caps. Other Draft 6 files unchanged. Use corrected cap upright, open bottom down; place on bed in slicer, 100% scale.
+
+CAP GEOMETRY: Original mesh was watertight but the 16 mm nominal angled connector relief broke out of the boss side. Added symmetric annular walls along original 26-degree antenna axes, preserving original 6.4 mm nominal through bores, original relief geometry where present, mating skirt, and overall bounds (87.150 x 54.600 x 40.165 mm). Local boss reinforcement outside radius 9.65 mm vs original 9.5 mm; added volume 548.59 mm3. Original and updated horizontal sections through z=-6 to 22 mm agree at sampled heights to within 0.000002 mm. Updated STL is a single watertight consistently wound volume. Angled section comparison included. Not physically fit-tested or sliced; verify connector nut/tool access, support removal, and dry-fit on shell. Not a waterproof rating.
+
+ELEGOO SLICER — manual settings, no machine configuration or G-code supplied:
+Printer: original Centauri Carbon, 0.4 mm hardened nozzle (verify hardware).
+Filament: ELEGOO PLA+ preset if matching installed spool; one filament only. Use spool temperatures; starting nozzle 220 C, bed 60 C if permitted. Keep factory filament cooling and volumetric flow defaults; remove top glass for PLA+.
+Process: 0.20 mm Standard; 0.20 mm first layer; 4 wall loops; 5 top/bottom layers; 25% gyroid; 100% scale; XY/hole compensation 0; prime tower OFF; flush into objects OFF; first layer 20 mm/s; outer wall 50 mm/s. Optional 5 mm brim for adhesion, inspect preview.
+Cap: Tree supports ON; placement everywhere initially, inspect layer preview for overhangs and removable support inside cap and angled bores. Do not fill intentional holes. Use preset support clearance, test removal; avoid inaccessible trapped support. Cap print upright as provided, bottom on plate. Check first layer includes skirt; verify no unsupported islands, no warnings. If supports inside bores cannot be removed, revise placement before printing.
+Shell halves, covers, coupon, bezel_bottom: supports OFF subject to preview. Screen bezel: tree supports build plate only. Splice strips x2: 100% infill.
+PLA+ is prototype only; original outdoor specification PETG or ASA. No physical strength/thermal/connector-fit validation yet. Check first extrusion, bed leveling and a small test print before production. Keep hot nozzle clear of hands.

@@ -1,0 +1,9 @@
+trimesh
+numpy
+scipy
+networkx
+shapely
+manifold3d
+opencv-python-headless
+rtree
+mapbox_earcut
