@@ -1,8 +1,12 @@
 # MANET Ham Radio Cyberdeck (V3)
 
+<img src="docs/manet_v3_build.jpg" alt="Assembled black MANET V3 handheld with antennas fitted, its touchscreen running, and a Discovery+ display docked below the screen" width="420">
+
+*The assembled build running, with a Discovery+ display docked below the screen.*
+
 A 3D-printed handheld case for a Raspberry Pi 4 mesh-radio node: tall body, 7-inch touchscreen bezel, three-antenna top cap, two rear service covers and side connectors (USB-A, RJ45, USB-C and a button).
 
-**Status: Draft 7 prototype.** The meshes are watertight and were checked digitally. The files' notes record no confirmed physical fit, strength, heat or weather testing.
+**Status: Draft 7 prototype.** The meshes are watertight and were checked digitally. A unit has been built and runs (pictured), but detailed fit, strength, heat and weather results are not recorded yet.
 
 ## What to print
 
