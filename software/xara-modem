@@ -1,0 +1,18 @@
+#!/bin/bash
+# xara-modem: native Linux VARA HF modem for Pat (Winlink), on the TX-500 via the Link500.
+# Starting it does NOT transmit. It keys the radio only when Pat connects to a gateway
+# (or if a station calls you while Pat has listening on). PTT is released after 30 s maximum.
+# Usage: xara-modem [2300|500|2750]   Close the window or Ctrl+C to stop.
+BW="${1:-2300}"
+CALL=$(/usr/bin/python3 -I -c "import json;print(json.load(open('$HOME/.config/pat/config.json'))['mycall'])")
+SRC=$(pactl list short sources | cut -f2 | grep -m1 '^bluez_input\.')
+SINK=$(pactl list short sinks | cut -f2 | grep -m1 '^bluez_output\.')
+[ -z "$SRC" ] || [ -z "$SINK" ] && { echo "Link500 audio not found. Is the Link500 connected?"; exit 1; }
+mkdir -p "$HOME/manet/vara"
+echo "XARA modem (VARA HF $BW Hz) for Pat on port 8300. PTT via rigctld. Ctrl+C to stop."
+echo "Radio: $(timeout 5 rigctl -m 2 -r localhost:4532 f m 2>/dev/null | grep -v rigctld | paste -sd' ')"
+exec "$HOME/.local/bin/xara" --call "$CALL" --hf "$BW" --audio pulse \
+     --capture "$SRC" --playback "$SINK" \
+     --radio --ptt rigctld:127.0.0.1:4532 --ptt-max-s 30 --drive-db -5 \
+     --addr 127.0.0.1 --port 8300 --kiss-port off --ui-port 8092 --ui-addr 127.0.0.1 --state-dir "$HOME/manet/vara/ui-state" \
+     --log "$HOME/manet/vara/modem.log"
