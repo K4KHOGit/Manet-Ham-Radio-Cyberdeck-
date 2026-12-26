@@ -1,10 +1,10 @@
 # MANET V4 build notes
 
-December 25, 2026. First prototype, not yet built. Left and right are as seen from the front.
+December 26, 2026. First prototype. The main body is printed and holds the screen, boards and hub; the rest is not assembled yet. Left and right are as seen from the front.
 
 ## Before you start
 
-- **Not fit-tested, heat-tested or drop-tested.** The model was only checked digitally for overlaps.
+- **Not heat-tested or drop-tested, and only partly fit-tested.** Apart from the main body, the model was only checked digitally for overlaps.
 - **Lithium battery next to a Raspberry Pi:** heat has not been measured and no safety review has been done. Bench-test it open and attended, and have someone qualified check the design before you carry it.
 - **Never drill or screw into the battery section.** The battery sits right behind its walls.
 - PLA+ is for fit prototypes only. It softens at about 55 to 60 C. Use PETG or ASA for field use.
@@ -13,7 +13,7 @@ December 25, 2026. First prototype, not yet built. Left and right are as seen fr
 
 | Item | Size | Source |
 |---|---|---|
-| Case, without antennas | 78 wide (about 82 at the side panels) x 306 tall x 69 mm deep | Model |
+| Case, without antennas | 78 wide (about 82 at the side panels and cap fins) x about 312 tall x 69 mm deep (about 72 at the cap) | Model |
 | Screen glass | 69.2 x 207.8 mm | Width measured, height listed |
 | Glass to the tips of the top header pins | 61.9 mm | Measured |
 | Lower edge of the HAT boards to the bottom of the glass | 72.5 mm | Measured |
@@ -28,6 +28,7 @@ The hub, flash drive, dongle and hub port positions were read off photos.
 - USB connector nut: about 30 mm or less at its widest. The hole is 24.5 mm
 - Ethernet connector: the hole is 23.4 mm round and 22.4 mm across the flat
 - GPS antenna: about 22 mm wide or less
+- Antenna bases: 18 mm wide or less, to turn inside the cap's raised collars. This was estimated from photos
 
 ## Antennas
 

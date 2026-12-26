@@ -2,22 +2,25 @@
 
 A 3D-printed handheld case for a Raspberry Pi 4 radio node with LoRa mesh, SDR and GPS.
 
-- **[V4](#v4-current-prototype):** current design. Slim handheld with a tall 7.9-inch touchscreen and swappable batteries. Not built yet.
+- **[V4](#v4-current-prototype):** current design. Slim handheld with a tall 7.9-inch touchscreen and swappable batteries. First prototype being printed.
 - **[V3](#v3-superseded):** the earlier 7-inch design. It was built and ran. Superseded, kept for reference.
 
 ## V4: current prototype
 
 <img src="docs/manet_v4_render.png" alt="Render of the black MANET V4 handheld with a tall front screen, three splayed antennas, a GPS antenna, two capped side connectors and four corner feet" width="420">
 
-*Computer render. No unit has been built yet.*
+*Computer render with the earlier plain cap. The current cap is below.*
 
-**Status: first prototype, December 2026.** The parts are watertight and show no overlaps in the model. Fit, heat, strength and weather resistance are **untested**. A lithium battery sits next to the Pi, so read the [V4 build notes](docs/v4_build_notes.md) before you build or power one.
+<img src="docs/manet_v4_cap.png" alt="Render of the faceted black antenna cap with K4KHO sunk into the front, a camera opening, four collared antenna connectors and side fins" width="420">
 
-- 78 x 306 x 69 mm without antennas
+**Status: first prototype, December 2026.** The parts are watertight and show no overlaps in the model. The main body has been printed, and the screen, boards and USB hub fit in it. The new cap has not been printed yet. Fit of the other parts, heat, strength and weather resistance are **untested**. A lithium battery sits next to the Pi, so read the [V4 build notes](docs/v4_build_notes.md) before you build or power one.
+
+- About 82 x 312 x 72 mm at the widest points, without antennas
 - Waveshare 7.9-inch 400 x 1280 HDMI touchscreen, with the Pi 4 docked on its back
 - Removable USB-C battery pack, no tools needed
 - Four SMA positions: LoRa, SDR, GPS and a spare
 - Camera in the top cap, facing the user
+- Faceted cap with raised collars around the antenna connectors and a sunken call sign
 - Sealed USB-A/USB-C and Ethernet connectors on the right side
 - Removable feet
 
