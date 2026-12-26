@@ -1,0 +1,7 @@
+#!/bin/bash
+# xara-screen: open XARA's own web page (signal, status). Close it while connecting: it uses a lot of CPU.
+export WAYLAND_DISPLAY=${WAYLAND_DISPLAY:-wayland-0} XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}
+if ! pgrep -x xara >/dev/null; then zenity --info --text="Start 'Winlink XARA' first." 2>/dev/null; exit 1; fi
+exec chromium --user-data-dir="$HOME/.config/chromium-xaraui" --force-dark-mode \
+  --app="http://127.0.0.1:8092/" \
+  --no-first-run --no-default-browser-check --start-maximized >/dev/null 2>&1
