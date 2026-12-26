@@ -1,4 +1,54 @@
-# MANET Ham Radio Cyberdeck (V3)
+# MANET Ham Radio Cyberdeck
+
+A 3D-printed handheld case for a Raspberry Pi 4 radio node with LoRa mesh, SDR and GPS.
+
+- **[V4](#v4-current-prototype):** current design. Slim handheld with a tall 7.9-inch touchscreen and swappable batteries. Not built yet.
+- **[V3](#v3-superseded):** the earlier 7-inch design. It was built and ran. Superseded, kept for reference.
+
+## V4: current prototype
+
+<img src="docs/manet_v4_render.png" alt="Render of the black MANET V4 handheld with a tall front screen, three splayed antennas, a GPS antenna, two capped side connectors and four corner feet" width="420">
+
+*Computer render. No unit has been built yet.*
+
+**Status: first prototype, December 2026.** The parts are watertight and show no overlaps in the model. Fit, heat, strength and weather resistance are **untested**. A lithium battery sits next to the Pi, so read the [V4 build notes](docs/v4_build_notes.md) before you build or power one.
+
+- 78 x 306 x 69 mm without antennas
+- Waveshare 7.9-inch 400 x 1280 HDMI touchscreen, with the Pi 4 docked on its back
+- Removable USB-C battery pack, no tools needed
+- Four SMA positions: LoRa, SDR, GPS and a spare
+- Camera in the top cap, facing the user
+- Sealed USB-A/USB-C and Ethernet connectors on the right side
+- Removable feet
+
+### What to print
+
+Files are in `stl/v4/`, already turned to print orientation. Print one of each.
+
+| File | Walls | Infill | Supports |
+|---|---|---|---|
+| `1_battery_gauge` (fit test, print first) | 2 | 15% | None |
+| `2_screen_frame` (fit test, print second) | 2 | 15% | None |
+| `3_antenna_cap` | 4 | 25% | None, 5 mm brim |
+| `4_back_cover` | 4 | 25% | None |
+| `5_battery_door` | 4 | 30% | None |
+| `6_side_hatch` | 4 | 40% | None |
+| `7_battery_section` | 4 | 30% | Tree |
+| `8_main_body` (print last) | 4 | 25% | Tree |
+| `9a_feet_fit_ring` (fit test, optional) | 3 | 25% | None |
+| `9_removable_feet` (optional) | 4 | 25% | None |
+| `10_cable_bracket` (optional) | 3 | 25% | None |
+
+0.4 mm nozzle, 0.20 mm layers, 5 top/bottom layers, gyroid infill, 100% scale. PLA+ is for fit prototypes only; use PETG or ASA in the field.
+
+### Known issues and next steps
+
+- Several connector sizes come from sellers' drawings. Measure yours before printing the main body
+- Heat next to the battery has not been measured
+- A clip-on cradle for the ALFA Wi-Fi adapter is still to be designed
+- An RTL-SDR Blog V4 does not fit inside the case
+
+## V3: superseded
 
 <img src="docs/manet_v3_build.jpg" alt="Assembled black MANET V3 handheld with antennas fitted, its touchscreen running, and a Discovery+ display docked below the screen" width="420">
 
@@ -8,9 +58,9 @@ A 3D-printed handheld case for a Raspberry Pi 4 mesh-radio node: tall body, 7-in
 
 **Status: Draft 7 prototype.** The meshes are watertight and were checked digitally. A unit has been built and runs (pictured), but detailed fit, strength, heat and weather results are not recorded yet.
 
-**Building one?** Start with the [parts list](PARTS.md). It is still being updated.
+The Discovery+ display shown here is not used in V4.
 
-## What to print
+### What to print
 
 Files are in `stl/print/`, already turned to print orientation. Print one of each, except the splice strip.
 
@@ -26,7 +76,7 @@ Files are in `stl/print/`, already turned to print orientation. Print one of eac
 | `MANET_V3_battery_cover_PRINT` | 1 | None |
 | `MANET_V3_electronics_cover_PRINT` | 1 | None |
 
-### Optional 17 mm base (`stl/bases/`)
+#### Optional 17 mm base (`stl/bases/`)
 
 Print the fit test first, then one base:
 
@@ -35,13 +85,13 @@ Print the fit test first, then one base:
 
 Each base uses two M3 x 10 mm screws through the back into the lower battery cover holes. **Do not use 12 mm or longer.** Check stability with the antennas fitted; it tips forward more easily than backward.
 
-## Print settings
+### Print settings
 
 0.4 mm nozzle, 0.20 mm layers, 4 walls, 5 top/bottom layers, 25% gyroid, 100% scale, XY compensation 0. Always check the sliced preview.
 
 PLA+ is for prototypes only. Use PETG or ASA outdoors or in a hot car.
 
-## Assembly
+### Assembly
 
 The shell halves are permanently bonded with two internal splice strips. Dry-fit everything first, with the battery out. Read [the joint and assembly notes](docs/draft6_joint_and_assembly.md) before gluing.
 
@@ -49,12 +99,13 @@ Electronics, antennas, cables and optional gear are in the [full parts list](PAR
 
 Hardware: 18 M3 x 5 heat-set inserts (4.0 mm bore), M3 socket screws, M2.5 self-tappers, three SMA bulkheads, a GPS puck, IP67 USB-A, RJ45 and USB-C bulkheads, and a 12 mm button.
 
-## Folders
+### Folders
 
 - `stl/print/`: print these
 - `stl/assembly/`: the same parts in assembled position, for CAD (not for printing)
 - `stl/bases/`: optional 17 mm bases
 - `scripts/`: Python that generates the bases
+- `stl/v4/`: V4 print files
 - `docs/`: settings and notes. `draft5_build_notes.md` is history: its one-piece shell and old cap are superseded.
 
 To rebuild the bases:
@@ -65,18 +116,18 @@ mkdir -p out && cd out
 python ../scripts/base3.py
 ```
 
-## Known issues and next steps
+### Known issues
 
 - The antenna cap's 6.4 mm holes are too small for the waterproof SMA bulkheads in the [parts list](PARTS.md). They had to be drilled out on the first build. Measure your connectors before drilling
 - Space is tight for multi-port USB-A and Ethernet
-- Considering a taller lower body and a base 1-2 mm wider
 - The base needs magnets or another mount to hold the Discovery+
 
 ## Version history
 
-- **Draft 7:** antenna cap bosses reinforced to close side openings
-- **Draft 6:** shell split at 100 mm and joined with splice strips
-- **Draft 5:** original one-piece shell
+- **V4:** new slim case around a 7.9-inch screen, with swappable batteries (prototype)
+- **V3 Draft 7:** antenna cap bosses reinforced to close side openings
+- **V3 Draft 6:** shell split at 100 mm and joined with splice strips
+- **V3 Draft 5:** original one-piece shell
 
 ## License
 

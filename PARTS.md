@@ -1,6 +1,32 @@
 # Parts list
 
-What goes inside the case and what connects to it. This list is still being updated. Items marked **to confirm** have not been checked against the V3 build yet.
+What goes inside the case and what connects to it. This list is still being updated.
+
+## V4 parts
+
+V4 is a prototype that has not been built yet. These are the parts it was designed around.
+
+| Qty | Part | Details |
+|---|---|---|
+| 1 | Raspberry Pi 4 Model B, 8 GB | Same as V3 |
+| 1 | HackerGadgets RTL-SDR/LoRa/GPS/RTC HAT | Same as V3, **SMA version** |
+| 1 | Fan board, stacked between the Pi and the radio HAT | Model to confirm |
+| 1 | Waveshare 7.9-inch HDMI LCD | 400 x 1280, capacitive touch. Use its Pi 4 HDMI adapter board |
+| 1 | VINTELEIN 12V 15000 mAh battery pack | 57.75 Wh listed. Runs the Pi from its USB-C port. Measured 103 x 69 x 25.5 mm |
+| 1 | IOGEAR USB hub | Fits beside the Pi |
+| 1 | Raspberry Pi Camera Module 2 | Mounts in the cap |
+| 1 | ALFA AWUS036ACM USB Wi-Fi adapter | Outside the case. Cradle to be designed |
+| 3 or 4 | SMA female-to-female waterproof bulkhead adapter | Middle thread 8.0 mm or less |
+| 3 | SMA male-to-male jumper, 6 inch | Radio HAT to cap |
+| 1 | Sealed USB-A and USB-C bulkhead connector, M24 | 24.5 mm hole |
+| 1 | Sealed M23 RJ45 pass-through | Hole with one flat side |
+| As needed | M3 heat-set inserts (4.0 mm bore), M3 screws, small self-tapping screws for the camera | Counts to confirm |
+
+Internal leads are listed in the [V4 build notes](docs/v4_build_notes.md#internal-leads).
+
+# V3 parts
+
+Items marked **to confirm** have not been checked against the V3 build.
 
 ## Core electronics
 
@@ -45,7 +71,7 @@ Check SMA versus RP-SMA before connecting Wi-Fi parts. They screw together but d
 | 1 each | IP67 USB-A, RJ45 and USB-C PD bulkhead connectors |
 | 1 | 12 mm push button |
 
-Printed parts are listed in the [README](README.md#what-to-print).
+Printed parts are listed in the [README](README.md#v3-superseded).
 
 ## Optional gear
 
