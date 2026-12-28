@@ -1,10 +1,12 @@
 # MANET V5 slim case: build notes
 
-<img src="manet_v5_build.jpg" alt="Assembled black MANET V5 handheld with K4KHO on its cap and its tall screen lit, lying on a rug beside a TX-500MP radio and a power bank" width="560">
+**Superseded by [V6](v6_notes.md).** V5 is the prototype that was built and runs. These notes stay as its record.
+
+<img src="../photos/v5_build.jpg" alt="Assembled black MANET V5 handheld with K4KHO on its cap and its tall screen lit, lying on a rug beside a TX-500MP radio and a power bank" width="560">
 
 *The first V5 prototype running on December 27, 2026, next to a TX-500MP. Screen text blurred.*
 
-<img src="manet_v5_vs_v4.png" alt="Renders of the V4 and V5 handhelds side by side. V4 is 69 mm deep and V5 is 45 mm deep" width="480">
+<img src="../drawings/v5_vs_v4.png" alt="Renders of the V4 and V5 handhelds side by side. V4 is 69 mm deep and V5 is 45 mm deep" width="480">
 
 *Computer renders with the first, larger feet. The screen shows a mockup with made-up data.*
 
@@ -12,15 +14,15 @@
 
 ## Build photos
 
-<img src="manet_concept.jpg" alt="Concept image of a black handheld with a tall touchscreen, three antennas and a ribbed back, shown from the front and the back" width="420">
+<img src="../photos/v5_concept.jpg" alt="Concept image of a black handheld with a tall touchscreen, three antennas and a ribbed back, shown from the front and the back" width="420">
 
 *An early concept image for the design. Not a real unit; the data on its screen is made up.*
 
-<img src="manet_v5_first_bench.jpg" alt="The bare 7.9-inch screen, camera and antennas running on a bench beside a TX-500MP radio" width="300"> <img src="manet_v5_screen_first_light.jpg" alt="The bare 7.9-inch screen showing the desktop, with the camera and two antennas above it" width="138">
+<img src="../photos/v5_first_bench.jpg" alt="The bare 7.9-inch screen, camera and antennas running on a bench beside a TX-500MP radio" width="300"> <img src="../photos/v5_screen_first_light.jpg" alt="The bare 7.9-inch screen showing the desktop, with the camera and two antennas above it" width="138">
 
 *The new 7.9-inch screen running on the bench before the case was made.*
 
-<img src="manet_v5_cap_inside.jpg" alt="Inside of the printed antenna cap: three gold SMA connectors with leads attached, the camera board behind them and the antennas fitted on top" width="420">
+<img src="../photos/v5_cap_inside.jpg" alt="Inside of the printed antenna cap: three gold SMA connectors with leads attached, the camera board behind them and the antennas fitted on top" width="420">
 
 *Inside the antenna cap, seen from the open back, with the camera board and the antenna leads fitted.*
 
@@ -54,7 +56,7 @@ Taking out the fan board brought the electronics from 61.9 mm down to 37.5 mm, m
 
 The screen mounts, battery compartment and door rails are carried over from V4. The V5 door is shorter front to back, so its click needs a test print.
 
-<img src="manet_v5_front_detail.png" alt="Close-up renders of the cap and the lower front, both with upright round-ended slots" width="360">
+<img src="../drawings/v5_front_detail.png" alt="Close-up renders of the cap and the lower front, both with upright round-ended slots" width="360">
 
 The slots and screw heads on the cap and lower front are decoration. They do not cool anything.
 
@@ -81,7 +83,7 @@ Clear all support from the door opening. Before fitting a battery, check inside 
 
 ## Fan wiring
 
-<img src="v5_fan_wiring.png" alt="Wiring diagram: header pin 4 to Fan SHIM hole 4 for 5 V, pin 6 to hole 6 for ground, pin 32 to hole 12 for fan control" width="480">
+<img src="../drawings/fan_wiring.png" alt="Wiring diagram: header pin 4 to Fan SHIM hole 4 for 5 V, pin 6 to hole 6 for ground, pin 32 to hole 12 for fan control" width="480">
 
 **Do not plug the Fan SHIM onto the header with this radio HAT.** The SHIM's fan control uses GPIO 18, which is the HAT's LoRa chip select. Its LED uses GPIO 14 and 15, which carry the GPS serial data. Mount it off the header and run three wires:
 
@@ -110,6 +112,14 @@ Tested in open air with the first setting, on at 60 °C and off at 50 °C:
 - 51 °C about 45 seconds after the load stopped
 - No low-voltage warnings
 - The Pi restarted once during the first fan test, before the wiring was soldered. Cause not found
+
+### Closed case, December 27 to 28, 2026
+
+Read from the running prototype:
+
+- About 66 °C sitting idle, high 70s under load
+- No throttling reported
+- Cooling is still the main open problem. Ideas being weighed: a low heatsink on the processor, air in low and out high, and the 55 °C fan setting made permanent
 
 Not tested yet: 15 minutes of load, the 55 °C setting, or cooling in a closed case with the fan running.
 

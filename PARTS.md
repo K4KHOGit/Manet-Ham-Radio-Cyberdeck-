@@ -2,9 +2,11 @@
 
 What goes inside the case and what connects to it. This list is still being updated.
 
+**Building V6?** Use the shopping list in the [picture guide](docs/BUILD_FROM_ZERO.md#what-to-buy). The lists below are for V4 and V3.
+
 ## V4 parts
 
-V4 is a prototype that has not been built yet. These are the parts it was designed around.
+V4 was partly printed, then replaced by V5. These are the parts it was designed around.
 
 | Qty | Part | Details |
 |---|---|---|
@@ -22,7 +24,7 @@ V4 is a prototype that has not been built yet. These are the parts it was design
 | 1 | Sealed M23 RJ45 pass-through | Hole with one flat side |
 | As needed | M3 heat-set inserts (4.0 mm bore), M3 screws, small self-tapping screws for the camera | Counts to confirm |
 
-Internal leads are listed in the [V4 build notes](docs/v4_build_notes.md#internal-leads).
+Internal leads are listed in the [V4 build notes](docs/notes/v4_build_notes.md#internal-leads).
 
 # V3 parts
 
