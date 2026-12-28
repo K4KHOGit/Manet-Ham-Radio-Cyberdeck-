@@ -1,5 +1,9 @@
 # MANET Ham Radio Cyberdeck
 
+<img src="docs/manet_v5_build.jpg" alt="Assembled black MANET V5 handheld with K4KHO on its cap and its tall screen lit, lying on a rug beside a TX-500MP radio and a power bank" width="560">
+
+*The newest prototype, the V5 slim case, running on December 27, 2026. Its print files are in `stl/v5/` and its notes in `docs/v5_build_notes.md`, both added by pull request #3. Cooling in the closed case is still being worked out.*
+
 A 3D-printed handheld case for a Raspberry Pi 4 radio node with LoRa mesh, SDR and GPS.
 
 - **[V4](#v4-current-prototype):** current design. Slim handheld with a tall 7.9-inch touchscreen and swappable batteries. First prototype being printed.
