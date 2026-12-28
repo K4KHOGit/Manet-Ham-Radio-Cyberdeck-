@@ -4,7 +4,21 @@
 
 *Computer renders. The screen shows a mockup with made-up data.*
 
-**Status: first test parts, December 27, 2026.** Only the three parts in `stl/v5/` are ready to print, and none has been printed yet. The main body, back cover and cap are drawn but still wait for measurements. Fit, heat, strength and weather resistance are **untested**.
+**Status: first prototype assembled in PLA+, December 27, 2026.** It powers up and runs with its screen, boards and antennas in the closed case, on an outside power bank. Cooling in the closed case is **not solved yet**, and strength and weather resistance are **untested**. Do not leave it running closed and unattended, especially with a battery inside.
+
+## What the first build showed
+
+- **Back cover screws:** worked very well
+- **Cap screws:** the lower ones, underneath the cap, could not be reached. The cap was epoxied on. The next version needs screws that can be reached from outside or through the open back
+- **Fan:** never started. The closed case idles at about 61 to 64 °C, just under the 65 °C trigger. See [fan wiring](#fan-wiring) for the new setting
+- **Battery section:** revised after the first print to make more room for folded USB cables. The revised one is in `stl/v5/` and its fit has not been confirmed
+- **Feet:** too large. Smaller ones in the style of the V3 17 mm base are being drawn, so the old full-size feet are not included. The test ring here matches the old feet, so wait for its update too
+
+### Planned for the final version
+
+- Back panel access for repairs: fan, hub, camera ribbon and antenna leads
+- Better airflow if the closed-case test calls for it, and possibly a different fan
+- PETG or ASA instead of PLA+
 
 ## What changed from V4
 
@@ -26,15 +40,22 @@ The screen mounts, battery compartment and door rails are carried over from V4. 
 
 The slots and screw heads on the cap and lower front are decoration. They do not cool anything.
 
-## Test prints
+## Print files
 
 Files are in `stl/v5/`, already turned to print orientation.
 
 | File | Walls | Infill | Supports |
 |---|---|---|---|
 | `1_battery_door` | 4 | 30% | None |
-| `2_battery_section` | 4 | 30% | On, build plate only |
-| `3_feet_test_ring` | 3 | 25% | None |
+| `2_battery_section` (revised December 27) | 4 | 30% | On, check the preview |
+| `3_feet_test_ring` (old feet, to be replaced) | 3 | 25% | None |
+| `4_antenna_cap` | 4 | 25% | None |
+| `5_back_cover` | 4 | 25% | None |
+| `6_main_body` | 4 | 25% | On |
+
+The side hatch is the V4 one. The main body and back cover are about 230 mm long, so they need a bed of around 250 mm. Print the door and battery section first, and check that the door slides and clicks.
+
+Before printing the battery section, plug in the USB cables and fold them without forcing. They should reach no more than 38 mm from the face of the USB ports
 
 0.4 mm nozzle, 0.20 mm layers, 100% scale, 5 mm brim. PLA+ is for fit prototypes only.
 
@@ -57,10 +78,10 @@ Work with the power off. Confirm the SHIM's holes by holding it over the header,
 Do not install the Pimoroni fan software, because it drives GPIO 18. Use the Pi's own overlay in `/boot/firmware/config.txt`:
 
 ```
-dtoverlay=gpio-fan,gpiopin=12,temp=65000,hyst=8000
+dtoverlay=gpio-fan,gpiopin=12,temp=55000,hyst=8000
 ```
 
-This turns the fan on at 65 °C and off at 57 °C. It is on or off only.
+This turns the fan on at 55 °C and off at 47 °C. It is on or off only. The earlier 65 °C setting was too high for the closed case. The 55 °C setting has not been tested yet.
 
 ### Bench result, December 27, 2026
 
@@ -72,9 +93,9 @@ Tested in open air with the first setting, on at 60 °C and off at 50 °C:
 - No low-voltage warnings
 - The Pi restarted once during the first fan test, before the wiring was soldered. Cause not found
 
-Not tested yet: 15 minutes of load, the 65 °C setting, or any run in a closed case.
+Not tested yet: 15 minutes of load, the 55 °C setting, or cooling in a closed case with the fan running.
 
-## Before printing the rest
+## Check on your own parts
 
 - Measure the fan's center from the SHIM's corner hole. The USB plugs clear the fan by about 1 mm in the model
 - Measure how far each USB device sticks out of the hub. There is 0.4 mm to spare at the screen's board
