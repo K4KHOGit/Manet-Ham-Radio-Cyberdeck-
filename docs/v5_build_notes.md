@@ -6,9 +6,23 @@
 
 <img src="manet_v5_vs_v4.png" alt="Renders of the V4 and V5 handhelds side by side. V4 is 69 mm deep and V5 is 45 mm deep" width="480">
 
-*Computer renders. The screen shows a mockup with made-up data.*
+*Computer renders with the first, larger feet. The screen shows a mockup with made-up data.*
 
 **Status: first prototype assembled in PLA+, December 27, 2026.** It powers up and runs with its screen, boards and antennas in the closed case, on an outside power bank. Cooling in the closed case is **not solved yet**, and strength and weather resistance are **untested**. Do not leave it running closed and unattended, especially with a battery inside.
+
+## Build photos
+
+<img src="manet_concept.jpg" alt="Concept image of a black handheld with a tall touchscreen, three antennas and a ribbed back, shown from the front and the back" width="420">
+
+*An early concept image for the design. Not a real unit; the data on its screen is made up.*
+
+<img src="manet_v5_first_bench.jpg" alt="The bare 7.9-inch screen, camera and antennas running on a bench beside a TX-500MP radio" width="300"> <img src="manet_v5_screen_first_light.jpg" alt="The bare 7.9-inch screen showing the desktop, with the camera and two antennas above it" width="138">
+
+*The new 7.9-inch screen running on the bench before the case was made.*
+
+<img src="manet_v5_cap_inside.jpg" alt="Inside of the printed antenna cap: three gold SMA connectors with leads attached, the camera board behind them and the antennas fitted on top" width="420">
+
+*Inside the antenna cap, seen from the open back, with the camera board and the antenna leads fitted.*
 
 ## What the first build showed
 
