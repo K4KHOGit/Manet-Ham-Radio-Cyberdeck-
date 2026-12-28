@@ -129,12 +129,28 @@ python ../scripts/base3.py
 - Space is tight for multi-port USB-A and Ethernet
 - The base needs magnets or another mount to hold the Discovery+
 
+## Where it started: V1
+
+<img src="docs/manet_v1_satellites.jpg" alt="First MANET build with a 7-inch screen showing a satellite map, standing beside a TX-500MP radio" width="300"> <img src="docs/manet_v1_side.jpg" alt="Side view of the first build: the open screen, boards and cables strapped to a dummy radio body with a power bank behind it" width="244">
+
+*The first build in October 2026: a 7-inch screen, Raspberry Pi and power bank strapped to a dummy radio body. Left, tracking satellites next to a TX-500MP.*
+
+<img src="docs/manet_v1_beside_radio.jpg" alt="The first build standing beside the dummy radio that inspired its shape, with a folding keyboard in front" width="390">
+
+*Next to the dummy radio that inspired the shape.*
+
+<img src="docs/manet_v1_measuring.jpg" alt="Calipers reading 100.9 mm across the 7-inch screen while Claude Code lists the first printed case sections on it" width="390">
+
+*Measuring the screen for the first printed case, with the plan on the screen itself.*
+
 ## Version history
 
+- **V5:** 45 mm deep case with a separate fan, first prototype running (pull request #3)
 - **V4:** new slim case around a 7.9-inch screen, with swappable batteries (prototype)
 - **V3 Draft 7:** antenna cap bosses reinforced to close side openings
 - **V3 Draft 6:** shell split at 100 mm and joined with splice strips
 - **V3 Draft 5:** original one-piece shell
+- **V1:** 7-inch screen and boards strapped to a dummy radio body
 
 ## License
 
