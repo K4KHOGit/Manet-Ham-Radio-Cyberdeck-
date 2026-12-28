@@ -115,11 +115,20 @@ Tested in open air with the first setting, on at 60 °C and off at 50 °C:
 
 ### Closed case, December 27 to 28, 2026
 
-Read from the running prototype:
+Three short tests: one minute idle, then full load on all four cores, then cooling down. The fan setting was still on at 65 °C and off at 57 °C.
 
-- About 66 °C sitting idle, high 70s under load
-- No throttling reported
-- Cooling is still the main open problem. Ideas being weighed: a low heatsink on the processor, air in low and out high, and the 55 °C fan setting made permanent
+| Test | Idle | Under full load | Cooling down |
+|---|---|---|---|
+| 1, near a fireplace | 61 to 63 °C | 80 °C in 50 seconds, still climbing | 80 to 58 °C in 70 seconds |
+| 2, near a fireplace, fan already on | 58 to 61 °C | Leveled off at 75 to 76 °C after 90 seconds | 77 to 58 °C in 70 seconds |
+| 3, normal room | 59 °C | 78 °C in 30 seconds, stopped there | 77 to 58 °C in 70 seconds |
+
+- No throttling from heat
+- The fan clears heat quickly, but the 65 °C setting starts it late
+- The fan has been heard running when its control says off. Cause not found
+- Everyday use sits near 60 °C. Heavy radio scanning is marginal with the case closed
+- One low-voltage warning, 22 seconds long, on December 28. Cause not found
+- Case and battery temperature were not measured
 
 Not tested yet: 15 minutes of load, the 55 °C setting, or cooling in a closed case with the fan running.
 

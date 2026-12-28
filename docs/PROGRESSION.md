@@ -66,7 +66,7 @@ The fan moved to the side of the boards. That took the case from 69 mm deep to 4
 - One melted-in nut sank too deep in the cap, so the cap had to be glued on
 - A screw post blocked the two lower screen screws
 - The case was too tall and the feet were too big
-- It runs warm: about 66 °C idle and high 70s under load with the case closed
+- It runs warm with the case closed: about 60 °C idle and 76 to 80 °C under full load
 
 [V5 build notes](notes/v5_build_notes.md)
 
