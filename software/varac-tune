@@ -1,0 +1,11 @@
+#!/bin/bash
+# varac-tune: VarAC's Linux beta can't tune the radio, so follow the "Dial frequency" lines in its log.
+# Only sets frequency and USB mode, never keys. Skips while the radio is transmitting.
+LOG=$HOME/VarAC/VarAC.log
+r(){ timeout 15 rigctl -m 2 -r 127.0.0.1:4532 "$@" 2>/dev/null; }
+tune(){ hz=$(sed -nE 's/.*Dial frequency: ([0-9.]+) Hz.*/\1/p' <<<"$1" | tr -d .)
+  [[ $hz =~ ^[0-9]{7,8}$ ]] || return 0
+  [ "$(r t | tail -1)" = 0 ] || { echo "not tuning: radio transmitting or not answering"; return 0; }
+  r F "$hz" >/dev/null; r M USB 0 >/dev/null; echo "$(date +%T) tuned $hz"; }
+tune "$(grep 'Dial frequency:' "$LOG" | tail -1)"
+tail -n0 -F "$LOG" | while read -r line; do case $line in *"Dial frequency:"*) tune "$line";; esac; done

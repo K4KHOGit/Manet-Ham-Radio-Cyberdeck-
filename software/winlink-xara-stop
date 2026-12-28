@@ -1,0 +1,8 @@
+#!/bin/bash
+# Stop XARA and make sure the TX-500 is not keyed. Rig control and Pat stay up.
+pkill -x xara && echo "XARA stopped" || echo "XARA was not running"
+sleep 1
+timeout 10 rigctl -m 2 -r 127.0.0.1:4532 T 0 >/dev/null 2>&1
+s=$(timeout 10 rigctl -m 2 -r 127.0.0.1:4532 t 2>/dev/null | tail -1)
+[ "$s" = 0 ] && echo "Radio is NOT transmitting" || echo "!! Could not confirm. CHECK THE RADIO; turn it off if the TX light is on."
+sleep 5

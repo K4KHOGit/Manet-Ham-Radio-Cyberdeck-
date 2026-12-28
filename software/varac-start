@@ -1,0 +1,14 @@
+#!/bin/bash
+# varac-start: XARA (if not running) + frequency follower + VarAC. Then tap CONNECT MODEM in VarAC.
+pgrep -x VarAC >/dev/null && { zenity --info --text="VarAC is already running." 2>/dev/null; exit 0; }
+L=${LINK500_MAC:?set LINK500_MAC to your LiNK500 Bluetooth address}
+if ! pgrep -x xara >/dev/null; then
+  pactl list short sources | grep -q bluez_input || { timeout 25 bluetoothctl connect $L >/dev/null 2>&1; sleep 4
+    pactl set-card-profile bluez_card.${L//:/_} headset-head-unit 2>/dev/null; sleep 2; }
+  setsid lxterminal --title="XARA for VarAC" -e "$HOME/bin/xara-modem" >/dev/null 2>&1 &
+  sleep 6
+fi
+setsid "$HOME/bin/varac-tune" >"$HOME/VarAC/varac-tune.log" 2>&1 &
+T=$!
+cd "$HOME/VarAC" && ICED_BACKEND=tiny-skia ./VarAC >/dev/null 2>&1
+kill -- -$T 2>/dev/null

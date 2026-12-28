@@ -1,0 +1,25 @@
+#!/bin/bash
+# winlink-xara: one-tap HF Winlink with XARA. Connects the LiNK500, opens Pat, runs the modem.
+# Starting does not transmit. Close this window (or Ctrl+C) to stop; PTT is then forced off.
+L=${LINK500_MAC:?set LINK500_MAC to your LiNK500 Bluetooth address}
+say(){ echo; echo "== $*"; }
+pause(){ echo; read -rp "Press Enter to close. "; exit 1; }
+for p in js8call jtdx wsjtx fldigi ardopcf; do
+  pgrep -x $p >/dev/null && { echo "!! $p is running and uses the radio. Close it first."; pause; }
+done
+pgrep -x xara >/dev/null && { echo "!! XARA is already running in another window."; pause; }
+say "1/3 LiNK500"
+timeout 25 bluetoothctl connect $L >/dev/null 2>&1; sleep 4
+pactl set-card-profile bluez_card.${L//:/_} headset-head-unit 2>/dev/null; sleep 2
+pactl list short sources | grep -q bluez_input || { echo "!! No radio audio. TX-500 and LiNK500 on? Phone Bluetooth off?"; pause; }
+echo "audio OK"
+say "2/3 TX-500"
+F=$(timeout 40 rigctl -m 2 -r 127.0.0.1:4532 f 2>/dev/null | tail -1)
+[[ $F =~ ^[0-9]+$ ]] || { echo "!! Radio control not answering. See FIELD_CARD section 1."; pause; }
+echo "on $F Hz"
+say "3/3 XARA modem. In Pat: Action > Connect > varahf"
+( sleep 4; ~/bin/pat-ui >/dev/null 2>&1 ) &
+off(){ pkill -x xara 2>/dev/null; timeout 10 rigctl -m 2 -r 127.0.0.1:4532 T 0 >/dev/null 2>&1; }
+trap off EXIT; trap 'exit 0' INT TERM HUP
+~/bin/xara-modem
+echo; read -rp "XARA stopped. Press Enter to close. "
