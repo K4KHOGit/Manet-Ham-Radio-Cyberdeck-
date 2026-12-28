@@ -1,5 +1,9 @@
 # MANET V5 slim case: build notes
 
+<img src="manet_v5_build.jpg" alt="Assembled black MANET V5 handheld with K4KHO on its cap and its tall screen lit, lying on a rug beside a TX-500MP radio and a power bank" width="560">
+
+*The first V5 prototype running on December 27, 2026, next to a TX-500MP. Screen text blurred.*
+
 <img src="manet_v5_vs_v4.png" alt="Renders of the V4 and V5 handhelds side by side. V4 is 69 mm deep and V5 is 45 mm deep" width="480">
 
 *Computer renders. The screen shows a mockup with made-up data.*
