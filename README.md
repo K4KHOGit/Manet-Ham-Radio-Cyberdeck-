@@ -25,6 +25,10 @@ Radio figures are from [Lab599](http://lab599.com/products/tproduct/506522908-15
 
 ## How they work together
 
+<img src="docs/photos/tx500mp_ft8_together.jpg" alt="The MANET computer, still without its case, beside a TX-500MP radio. Both screens show 7.074 MHz, and the computer shows incoming FT8 signals" width="560">
+
+*The real thing, before its case was on. Both screens read 7.074 MHz: the radio is receiving FT8 and the computer is decoding it. Other stations' call signs are blurred.*
+
 A LiNK500MP module sits on top of the radio and connects it to the computer over Bluetooth. It carries two things:
 
 - **Sound.** Digital messages travel over the air as tones. The radio hears them and the computer decodes them. To send, it works the other way around.
