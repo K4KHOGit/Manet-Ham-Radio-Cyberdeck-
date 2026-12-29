@@ -2,7 +2,9 @@
 
 **The radio's twin: a handheld, MPU5-style field computer for digital ham radio, built around a Raspberry Pi and 3D printed.**
 
-![A photo of the TX-500MP radio beside a drawing of the MANET V6, joined by a Bluetooth arrow marked sound and control](docs/build_guide/tx500mp_and_manet_v6.png)
+![My TX-500MP radio beside the finished-looking MANET V6, which shows FT8 signals on its screen, with a Bluetooth arrow between them marked sound and control](docs/photos/tx500mp_and_manet_v6.jpg)
+
+*Left: a photo of my own radio. Right: my real cyberdeck, with the V6 base, feet and side panel added from the 3D model. The V6 parts are being printed.*
 
 ## Why I built it
 
