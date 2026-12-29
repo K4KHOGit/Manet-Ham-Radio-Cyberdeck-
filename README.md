@@ -1,8 +1,83 @@
-# MANET Ham Radio Cyberdeck
+# MANET V6: a companion computer for the TX-500MP
 
-![The MANET V6 from the front and the back, with every part named](docs/build_guide/v6_meet_the_manet.png)
+**The radio's twin: a handheld, MPU5-style field computer for digital ham radio, built around a Raspberry Pi and 3D printed.**
 
-A handheld radio computer you can 3D print. Inside is a Raspberry Pi 4 with LoRa text messaging, a software radio (SDR), GPS, a camera and a tall touchscreen.
+![A photo of the TX-500MP radio beside a drawing of the MANET V6, joined by a Bluetooth arrow marked sound and control](docs/build_guide/tx500mp_and_manet_v6.png)
+
+## Why I built it
+
+> This is why I did this project: my love of wireless digital ham radio modes, inspired by the form factor of the Lab599 TX-500MP. That vertical style HF radio triggered my inspiration for that style of computer.
+
+I have taken a lot of computers into the field: Getac and Panasonic Toughbooks of all shapes and sizes, Raspberry Pis, DigiPis and Surface Gos. For ruggedness, nothing beats the Toughbooks. But a radio shaped like a small tower made me want to build its twin: a computer with the same form, to stand beside it and do the digital work with no cables between them.
+
+## Meet the two devices
+
+| | TX-500MP | MANET V6 |
+|---|---|---|
+| **What it is** | An HF radio made by Lab599 | A computer I designed and 3D print |
+| **Its job** | Sends and receives the signals | Turns signals into words, and words into signals |
+| **Think of it as** | The voice and ears | The brain and the screen |
+| **Covers** | Receives 0.5 to 56 MHz, sends up to 10 watts | Its own LoRa messaging, wideband receiver and GPS |
+| **Works alone?** | Yes, for voice and Morse code | Yes, for LoRa messages, satellites, listening and mapping |
+| **Size** | 226 x 90 x 62 mm with its battery pack | 303 x 78 x 45 mm, about 67 mm deep at the battery |
+
+Radio figures are from [Lab599](http://lab599.com/products/tproduct/506522908-156161928462-tx-500mp).
+
+## How they work together
+
+<img src="docs/photos/tx500mp_ft8_together.jpg" alt="The MANET computer, still without its case, beside a TX-500MP radio. Both screens show 7.074 MHz, and the computer shows incoming FT8 signals" width="560">
+
+*The real thing, before its case was on. Both screens read 7.074 MHz: the radio is receiving FT8 and the computer is decoding it. Other stations' call signs are blurred.*
+
+A LiNK500MP module sits on top of the radio and connects it to the computer over Bluetooth. It carries two things:
+
+- **Sound.** Digital messages travel over the air as tones. The radio hears them and the computer decodes them. To send, it works the other way around.
+- **Control.** The computer reads and sets the radio's frequency, and tells it when to transmit. Hams call this CAT control.
+
+```mermaid
+flowchart LR
+    A["Someone far away"] <-->|"HF radio waves"| B["TX-500MP<br/>the radio"]
+    B <-->|"LiNK500MP<br/>Bluetooth: sound + control"| C["MANET<br/>the computer"]
+    C <-->|"touch and type"| D["You"]
+```
+
+## What digital modes can do
+
+Voice needs a strong signal. Digital modes can get through when a voice can't be understood, and they leave the message in writing.
+
+I have made contacts on every mode below with this cyberdeck.
+
+| Mode | What it is for | Radio it uses |
+|---|---|---|
+| **FT8** | Very short contacts with weak signals, near and far | TX-500MP |
+| **JS8Call** | Typed messages, slow but good with weak signals | TX-500MP |
+| **VarAC** | Keyboard chat with another station | TX-500MP |
+| **Winlink on HF** | Email by radio over long distances, with no internet at your end | TX-500MP |
+| **Winlink on 2 m packet** | Email by radio through a nearby station, using the Pat Winlink program | BTECH UV-PRO handheld |
+| **LoRa mesh** | Text messages through nearby devices that pass them along | The computer's own LoRa radio |
+
+So the computer is not tied to one radio. The TX-500MP covers the long distances, the UV-PRO handles local 2 m packet, and LoRa works with no other radio at all.
+
+You need an amateur radio license to transmit on the ham bands.
+
+## Listening to space, with no other radio
+
+This part does not need the TX-500MP. The receiver on the HackerGadgets board inside the cyberdeck does it alone, with the right antenna. I have received all of these with it:
+
+| Signal | What comes down |
+|---|---|
+| **International Space Station (SSTV)** | Pictures sent by radio during special events |
+| **Meteor** | Weather pictures from Russian satellites as they pass over |
+| **GOES** | Weather pictures from NOAA's satellites that stay over one spot |
+| **FLTSATCOM ("Fleet Sat")** | Signals from older US Navy communications satellites |
+
+This is listening only. Nothing is sent to a satellite.
+
+<img src="docs/photos/v1_satellites.jpg" alt="An early version of the build showing a satellite map on its screen, beside a TX-500MP radio" width="360">
+
+*Tracking satellites on an early version of the build.*
+
+**About the name:** MANET stands for *mobile ad hoc network*, a group of radios that pass messages along with no towers or central network. The LoRa mesh is that part of this deck. The look is inspired by MPU5-style radios, but it does not connect to them.
 
 ## Start here
 
@@ -36,6 +111,10 @@ A handheld radio computer you can 3D print. Inside is a Raspberry Pi 4 with LoRa
 | **V3** | Nov to Dec 2026 | First fully designed case, 7-inch screen | Built and ran |
 | **V1** | Oct 2026 | Parts strapped to a dummy radio, then a first printed case | Retired |
 
+## Look closer at V6
+
+![The MANET V6 from the front and the back, with every part named](docs/build_guide/v6_meet_the_manet.png)
+
 ## What is in each folder
 
 | Folder | What it holds |
@@ -51,6 +130,10 @@ A handheld radio computer you can 3D print. Inside is a Raspberry Pi 4 with LoRa
 | `scripts/` | Python that made the V3 bases |
 
 The deck's software is in [pull request #2](https://github.com/K4KHOGit/Manet-Ham-Radio-Cyberdeck-/pull/2).
+
+## Independent project
+
+This is a personal project. It is not made, sponsored or approved by Lab599, DIY599, Persistent Systems or any other company named here. Product names belong to their owners.
 
 ## License
 
