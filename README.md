@@ -1,8 +1,57 @@
-# MANET Ham Radio Cyberdeck
+# MANET V6: a companion computer for the TX-500MP
 
-![The MANET V6 from the front and the back, with every part named](docs/build_guide/v6_meet_the_manet.png)
+**The radio's twin: a handheld, MPU5-style field computer for digital ham radio, built around a Raspberry Pi and 3D printed.**
 
-A handheld radio computer you can 3D print. Inside is a Raspberry Pi 4 with LoRa text messaging, a software radio (SDR), GPS, a camera and a tall touchscreen.
+![A photo of the TX-500MP radio beside a drawing of the MANET V6, joined by a Bluetooth arrow marked sound and control](docs/build_guide/tx500mp_and_manet_v6.png)
+
+## Why I built it
+
+I have taken a lot of computers into the field: Getac and Panasonic Toughbooks of all shapes and sizes, Raspberry Pis, DigiPis and Surface Gos. For ruggedness, nothing beats the Toughbooks.
+
+Then came the TX-500MP. It is a radio shaped like a small tower, made to stand up and be carried. That shape made me want to build its twin: a computer with the same form, to stand beside it and do the digital work.
+
+## Meet the two devices
+
+| | TX-500MP | MANET V6 |
+|---|---|---|
+| **What it is** | An HF radio made by Lab599 | A computer I designed and 3D print |
+| **Its job** | Sends and receives the signals | Turns signals into words, and words into signals |
+| **Think of it as** | The voice and ears | The brain and the screen |
+| **Covers** | Receives 0.5 to 56 MHz, sends up to 10 watts | Its own LoRa messaging, wideband receiver and GPS |
+| **Works alone?** | Yes, for voice and Morse code | Yes, for LoRa messages, listening and mapping |
+| **Size** | 226 x 90 x 62 mm with its battery pack | 303 x 78 x 45 mm, about 67 mm deep at the battery |
+
+Radio figures are from [Lab599](http://lab599.com/products/tproduct/506522908-156161928462-tx-500mp).
+
+## How they work together
+
+A LiNK500MP module sits on top of the radio and connects it to the computer over Bluetooth. It carries two things:
+
+- **Sound.** Digital messages travel over the air as tones. The radio hears them and the computer decodes them. To send, it works the other way around.
+- **Control.** The computer reads and sets the radio's frequency, and tells it when to transmit. Hams call this CAT control.
+
+```mermaid
+flowchart LR
+    A["Someone far away"] <-->|"HF radio waves"| B["TX-500MP<br/>the radio"]
+    B <-->|"LiNK500MP<br/>Bluetooth: sound + control"| C["MANET<br/>the computer"]
+    C <-->|"touch and type"| D["You"]
+```
+
+## What digital modes can do
+
+Voice needs a strong signal. Digital modes can get through when a voice can't be understood, and they leave the message in writing.
+
+| Mode | What it is for | On my deck so far |
+|---|---|---|
+| **FT8** | Very short contacts with weak signals, near and far | Receiving and decoding |
+| **JS8Call** | Typed messages, slow but good with weak signals | Installed |
+| **VarAC** | Keyboard chat with another station | Installed, no on-air contact recorded yet |
+| **Winlink** | Email by radio, with no internet at your end | Installed, no on-air message recorded yet |
+| **LoRa mesh** | Text messages through nearby devices that pass them along. Uses the computer's own radio, not the TX-500MP | Working, traffic heard |
+
+You need an amateur radio license to transmit on the ham bands.
+
+**About the name:** MANET stands for *mobile ad hoc network*, a group of radios that pass messages along with no towers or central network. The LoRa mesh is that part of this deck. The look is inspired by MPU5-style radios, but it does not connect to them.
 
 ## Start here
 
@@ -16,7 +65,7 @@ A handheld radio computer you can 3D print. Inside is a Raspberry Pi 4 with LoRa
 
 ## Where things stand (December 28, 2026)
 
-- **V5 is built and runs.** It is the black prototype in the photo below.
+- **V5 is built and runs.** It is the black prototype in the photo below, and it is what the mode table above describes.
 - **V6 is designed and not yet printed.** It is shorter, with a slim battery box on the back. It uses plain nuts and sliding joints instead of melted-in nuts.
 - **Next:** print the small joint test, pick the best fit, then release the last four V6 files.
 - **Not solved yet:** cooling with the case closed. Don't leave one running closed and alone.
@@ -36,6 +85,10 @@ A handheld radio computer you can 3D print. Inside is a Raspberry Pi 4 with LoRa
 | **V3** | Nov to Dec 2026 | First fully designed case, 7-inch screen | Built and ran |
 | **V1** | Oct 2026 | Parts strapped to a dummy radio, then a first printed case | Retired |
 
+## Look closer at V6
+
+![The MANET V6 from the front and the back, with every part named](docs/build_guide/v6_meet_the_manet.png)
+
 ## What is in each folder
 
 | Folder | What it holds |
@@ -51,6 +104,10 @@ A handheld radio computer you can 3D print. Inside is a Raspberry Pi 4 with LoRa
 | `scripts/` | Python that made the V3 bases |
 
 The deck's software is in [pull request #2](https://github.com/K4KHOGit/Manet-Ham-Radio-Cyberdeck-/pull/2).
+
+## Independent project
+
+This is a personal project. It is not made, sponsored or approved by Lab599, DIY599, Persistent Systems or any other company named here. Product names belong to their owners.
 
 ## License
 
