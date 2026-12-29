@@ -4,7 +4,7 @@
 
 ![My TX-500MP radio with its LiNK500MP Mk2 on top, beside the finished-looking MANET V6. A Bluetooth arrow between them is marked sound and control](docs/photos/tx500mp_and_manet_v6.jpg)
 
-*Left: a photo of my own radio. Right: my real cyberdeck, with the V6 base, feet and side panel added from the 3D model. The V6 parts are being printed.*
+*Left: a photo of my own radio, with its antenna and amplifier edited out. Right: my real cyberdeck, with the V6 base, feet and side panel added from the 3D model. The V6 parts are being printed.*
 
 ## Why I built it
 
