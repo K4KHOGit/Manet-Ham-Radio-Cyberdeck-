@@ -1,8 +1,8 @@
 # MANET V6: a companion computer for the TX-500MP
 
-**The radio's twin: a handheld, MPU5-style field computer for digital ham radio, built around a Raspberry Pi and 3D printed.**
+**The radio's twin: a handheld, MPU5-style field computer for digital ham radio, built around a Raspberry Pi and 3D printed. It joins the radio without cables through a LiNK500MP Mk2.**
 
-![My TX-500MP radio beside the finished-looking MANET V6, which shows FT8 signals on its screen, with a Bluetooth arrow between them marked sound and control](docs/photos/tx500mp_and_manet_v6.jpg)
+![My TX-500MP radio with its LiNK500MP Mk2 on top, beside the finished-looking MANET V6. A Bluetooth arrow between them is marked sound and control](docs/photos/tx500mp_and_manet_v6.jpg)
 
 *Left: a photo of my own radio. Right: my real cyberdeck, with the V6 base, feet and side panel added from the 3D model. The V6 parts are being printed.*
 
@@ -12,18 +12,20 @@
 
 I have taken a lot of computers into the field: Getac and Panasonic Toughbooks of all shapes and sizes, Raspberry Pis, DigiPis and Surface Gos. For ruggedness, nothing beats the Toughbooks. But a radio shaped like a small tower made me want to build its twin: a computer with the same form, to stand beside it and do the digital work with no cables between them.
 
-## Meet the two devices
+## Meet the three parts
 
-| | TX-500MP | MANET V6 |
-|---|---|---|
-| **What it is** | An HF radio made by Lab599 | A computer I designed and 3D print |
-| **Its job** | Sends and receives the signals | Turns signals into words, and words into signals |
-| **Think of it as** | The voice and ears | The brain and the screen |
-| **Covers** | Receives 0.5 to 56 MHz, sends up to 10 watts | Its own LoRa messaging, wideband receiver and GPS |
-| **Works alone?** | Yes, for voice and Morse code | Yes, for LoRa messages, satellites, listening and mapping |
-| **Size** | 226 x 90 x 62 mm with its battery pack | 303 x 78 x 45 mm, about 67 mm deep at the battery |
+This is a system of three: a radio, a computer, and the bridge that joins them.
 
-Radio figures are from [Lab599](http://lab599.com/products/tproduct/506522908-156161928462-tx-500mp).
+| | TX-500MP | LiNK500MP Mk2 | MANET V6 |
+|---|---|---|---|
+| **What it is** | An HF radio made by Lab599 | A digital interface made for this radio by DIY599 | A computer I designed and 3D print |
+| **Its job** | Sends and receives the signals | Carries sound and control between the two, with no cables | Turns signals into words, and words into signals |
+| **Think of it as** | The voice and ears | The nerves | The brain and the screen |
+| **Where it sits** | Stands on its own | On top of the radio | Stands beside the radio |
+| **Works alone?** | Yes, for voice and Morse code | No, it needs the radio | Yes, for LoRa messages, satellites, listening and mapping |
+| **Size** | 226 x 90 x 62 mm with its battery pack | About as wide as the radio | 303 x 78 x 45 mm, about 67 mm deep at the battery |
+
+The radio receives from 0.5 to 56 MHz and sends up to 10 watts. Radio figures are from [Lab599](http://lab599.com/products/tproduct/506522908-156161928462-tx-500mp).
 
 ## How they work together
 
@@ -31,15 +33,24 @@ Radio figures are from [Lab599](http://lab599.com/products/tproduct/506522908-15
 
 *The real thing, before its case was on. Both screens read 7.074 MHz: the radio is receiving FT8 and the computer is decoding it. Other stations' call signs are blurred.*
 
-A LiNK500MP module sits on top of the radio and connects it to the computer over Bluetooth. It carries two things:
+### The LiNK500MP Mk2: a major part of the design
 
-- **Sound.** Digital messages travel over the air as tones. The radio hears them and the computer decodes them. To send, it works the other way around.
+The LiNK500MP Mk2 is what makes this a wireless system. It is not an accessory here. The whole idea of two devices standing side by side with no cables depends on it.
+
+It carries two things over Bluetooth:
+
+- **Sound.** Digital messages travel over the air as tones. The radio hears them, the LiNK500MP passes them on, and the computer decodes them. To send, it works the other way around.
 - **Control.** The computer reads and sets the radio's frequency, and tells it when to transmit. Hams call this CAT control.
+
+Without it, the same job takes a sound interface and cables between the radio and the computer.
+
+**Building your own?** Make sure your version sends *sound* over Bluetooth, not only control. The seller's page lists wireless sound for the Mk2.
 
 ```mermaid
 flowchart LR
     A["Someone far away"] <-->|"HF radio waves"| B["TX-500MP<br/>the radio"]
-    B <-->|"LiNK500MP<br/>Bluetooth: sound + control"| C["MANET<br/>the computer"]
+    B <--> L["LiNK500MP Mk2<br/>the bridge"]
+    L <-->|"Bluetooth:<br/>sound + control"| C["MANET<br/>the computer"]
     C <-->|"touch and type"| D["You"]
 ```
 
