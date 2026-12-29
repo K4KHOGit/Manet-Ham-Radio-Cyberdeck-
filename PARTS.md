@@ -77,7 +77,8 @@ Printed parts are listed in the [README](README.md#v3-superseded).
 
 ## Optional gear
 
-- HF radio: Lab599 TX-500 with LiNK500MP (Bluetooth control and audio) (to confirm)
+- HF radio: Lab599 TX-500MP
+- **Wireless bridge: LiNK500MP Mk2 by DIY599.** A major part of the system: it carries sound and control between the radio and the computer over Bluetooth
 - 2 m packet/APRS: BTech UV-Pro (to confirm)
 - HackRF One, which may need a powered USB hub (to confirm)
 - Discovery+ display module
