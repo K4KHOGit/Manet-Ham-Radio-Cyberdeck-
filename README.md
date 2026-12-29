@@ -6,9 +6,9 @@
 
 ## Why I built it
 
-I have taken a lot of computers into the field: Getac and Panasonic Toughbooks of all shapes and sizes, Raspberry Pis, DigiPis and Surface Gos. For ruggedness, nothing beats the Toughbooks.
+> This is why I did this project: my love of wireless digital ham radio modes, inspired by the form factor of the Lab599 TX-500MP. That vertical style HF radio triggered my inspiration for that style of computer.
 
-Then came the TX-500MP. It is a radio shaped like a small tower, made to stand up and be carried. That shape made me want to build its twin: a computer with the same form, to stand beside it and do the digital work.
+I have taken a lot of computers into the field: Getac and Panasonic Toughbooks of all shapes and sizes, Raspberry Pis, DigiPis and Surface Gos. For ruggedness, nothing beats the Toughbooks. But a radio shaped like a small tower made me want to build its twin: a computer with the same form, to stand beside it and do the digital work with no cables between them.
 
 ## Meet the two devices
 
@@ -44,7 +44,7 @@ Voice needs a strong signal. Digital modes can get through when a voice can't be
 | Mode | What it is for | On my deck so far |
 |---|---|---|
 | **FT8** | Very short contacts with weak signals, near and far | Receiving and decoding |
-| **JS8Call** | Typed messages, slow but good with weak signals | Installed |
+| **JS8Call** | Typed messages, slow but good with weak signals | Running outdoors with the TX-500MP in November 2026, on the first printed case |
 | **VarAC** | Keyboard chat with another station | Installed, no on-air contact recorded yet |
 | **Winlink** | Email by radio, with no internet at your end | Installed, no on-air message recorded yet |
 | **LoRa mesh** | Text messages through nearby devices that pass them along. Uses the computer's own radio, not the TX-500MP | Working, traffic heard |
@@ -65,7 +65,7 @@ You need an amateur radio license to transmit on the ham bands.
 
 ## Where things stand (December 28, 2026)
 
-- **V5 is built and runs.** It is the black prototype in the photo below, and it is what the mode table above describes.
+- **V5 is built and runs.** It is the black prototype in the photo below.
 - **V6 is designed and not yet printed.** It is shorter, with a slim battery box on the back. It uses plain nuts and sliding joints instead of melted-in nuts.
 - **Next:** print the small joint test, pick the best fit, then release the last four V6 files.
 - **Not solved yet:** cooling with the case closed. Don't leave one running closed and alone.
