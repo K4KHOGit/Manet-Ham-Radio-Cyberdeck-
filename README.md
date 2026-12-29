@@ -45,13 +45,18 @@ flowchart LR
 
 Voice needs a strong signal. Digital modes can get through when a voice can't be understood, and they leave the message in writing.
 
-| Mode | What it is for | On my deck so far |
+I have made contacts on every mode below with this cyberdeck.
+
+| Mode | What it is for | Radio it uses |
 |---|---|---|
-| **FT8** | Very short contacts with weak signals, near and far | Receiving and decoding |
-| **JS8Call** | Typed messages, slow but good with weak signals | Running outdoors with the TX-500MP in November 2026, on the first printed case |
-| **VarAC** | Keyboard chat with another station | Installed, no on-air contact recorded yet |
-| **Winlink** | Email by radio, with no internet at your end | Installed, no on-air message recorded yet |
-| **LoRa mesh** | Text messages through nearby devices that pass them along. Uses the computer's own radio, not the TX-500MP | Working, traffic heard |
+| **FT8** | Very short contacts with weak signals, near and far | TX-500MP |
+| **JS8Call** | Typed messages, slow but good with weak signals | TX-500MP |
+| **VarAC** | Keyboard chat with another station | TX-500MP |
+| **Winlink on HF** | Email by radio over long distances, with no internet at your end | TX-500MP |
+| **Winlink on 2 m packet** | Email by radio through a nearby station, using the Pat Winlink program | BTECH UV-PRO handheld |
+| **LoRa mesh** | Text messages through nearby devices that pass them along | The computer's own LoRa radio |
+
+So the computer is not tied to one radio. The TX-500MP covers the long distances, the UV-PRO handles local 2 m packet, and LoRa works with no other radio at all.
 
 You need an amateur radio license to transmit on the ham bands.
 
