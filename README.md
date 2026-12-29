@@ -18,7 +18,7 @@ I have taken a lot of computers into the field: Getac and Panasonic Toughbooks o
 | **Its job** | Sends and receives the signals | Turns signals into words, and words into signals |
 | **Think of it as** | The voice and ears | The brain and the screen |
 | **Covers** | Receives 0.5 to 56 MHz, sends up to 10 watts | Its own LoRa messaging, wideband receiver and GPS |
-| **Works alone?** | Yes, for voice and Morse code | Yes, for LoRa messages, listening and mapping |
+| **Works alone?** | Yes, for voice and Morse code | Yes, for LoRa messages, satellites, listening and mapping |
 | **Size** | 226 x 90 x 62 mm with its battery pack | 303 x 78 x 45 mm, about 67 mm deep at the battery |
 
 Radio figures are from [Lab599](http://lab599.com/products/tproduct/506522908-156161928462-tx-500mp).
@@ -59,6 +59,23 @@ I have made contacts on every mode below with this cyberdeck.
 So the computer is not tied to one radio. The TX-500MP covers the long distances, the UV-PRO handles local 2 m packet, and LoRa works with no other radio at all.
 
 You need an amateur radio license to transmit on the ham bands.
+
+## Listening to space, with no other radio
+
+This part does not need the TX-500MP. The receiver on the HackerGadgets board inside the cyberdeck does it alone, with the right antenna. I have received all of these with it:
+
+| Signal | What comes down |
+|---|---|
+| **International Space Station (SSTV)** | Pictures sent by radio during special events |
+| **Meteor** | Weather pictures from Russian satellites as they pass over |
+| **GOES** | Weather pictures from NOAA's satellites that stay over one spot |
+| **FLTSATCOM ("Fleet Sat")** | Signals from older US Navy communications satellites |
+
+This is listening only. Nothing is sent to a satellite.
+
+<img src="docs/photos/v1_satellites.jpg" alt="An early version of the build showing a satellite map on its screen, beside a TX-500MP radio" width="360">
+
+*Tracking satellites on an early version of the build.*
 
 **About the name:** MANET stands for *mobile ad hoc network*, a group of radios that pass messages along with no towers or central network. The LoRa mesh is that part of this deck. The look is inspired by MPU5-style radios, but it does not connect to them.
 
