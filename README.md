@@ -102,13 +102,35 @@ This is listening only. Nothing is sent to a satellite.
 | Read the technical notes | [V6 notes](docs/notes/v6_notes.md) |
 | See the parts for older versions | [Parts list](PARTS.md) |
 
-## Where things stand (December 28, 2026)
+## December 30: on the air from my own screen
 
-- **V5 is built and runs.** It is the black prototype in the photo below.
-- **V6 is designed and not yet printed.** It is shorter, with a slim battery box on the back. It uses plain nuts and sliding joints instead of melted-in nuts.
-- **Next:** print the small joint test, pick the best fit, then release the last four V6 files.
+<img src="docs/photos/v6_night_operator.jpg" alt="The MANET deck lit up in a dark room, its tall screen showing red artwork of a hooded radio operator with the call sign K4KHO" width="320">
+
+I built a touch screen for JS8Call that fits the deck's tall display. It shows the frequency, spectrum and waterfall, messages, nearby stations and buttons for common replies. JS8Call still does the radio work behind it.
+
+<img src="docs/photos/v6_js8_screen.jpg" alt="The deck's JS8 touch screen on 40 meters, with a waterfall, a list of stations that heard K4KHO, and messages. Grid square and distances blurred" width="360">
+
+*40 meters, 7.078 MHz. Grid square and distances blurred.*
+
+On its first evening, with about 8 watts, PSK Reporter showed stations hearing me as far as the Canary Islands, and other stations answered with signal reports.
+
+**Still to fix:** JS8Call sometimes shows a "Rig Control Error", and Bluetooth audio can stall after transmitting. I don't know the cause of either yet. This screen's code is not in this repository yet.
+
+## Where things stand (December 30, 2026)
+
+- **V6 is being built.** The back cover is the part still to be printed and fitted.
+- **On the air:** JS8Call runs from the deck's own screen, and a LoRa test message went out and was received.
+- **Not working right now:** the satellite receiver (SDR). A replacement board is on the way.
 - **Not solved yet:** cooling with the case closed. Don't leave one running closed and alone.
 - Strength, drops, rain and heat are untested. Have someone who knows electronics check your work before you put a battery in it.
+
+<p>
+<img src="docs/photos/v6_render_angle.jpg" alt="3D drawing of MANET V6 from a front corner" width="230">
+<img src="docs/photos/v6_render_front.jpg" alt="3D drawing of MANET V6 from the front" width="220">
+<img src="docs/photos/v6_render_back.jpg" alt="3D drawing of MANET V6 from the back" width="245">
+</p>
+
+*V6 design renders (computer drawings, not photos).*
 
 <img src="docs/photos/v5_build.jpg" alt="Assembled black MANET V5 handheld with K4KHO on its cap and its tall screen lit, lying on a rug beside a TX-500MP radio and a power bank" width="560">
 
@@ -118,7 +140,7 @@ This is listening only. Nothing is sent to a satellite.
 
 | Version | When | What changed | Status |
 |---|---|---|---|
-| **V6** | Dec 28, 2026 | Shorter, slim battery on the back, no melted nuts | Designed, test print next |
+| **V6** | Dec 28, 2026 | Shorter, slim battery on the back, no melted nuts | Being built |
 | **V5** | Dec 27, 2026 | 45 mm deep instead of 69 | Built and running |
 | **V4** | Dec 25, 2026 | New tall 7.9-inch screen, battery inside | Partly printed |
 | **V3** | Nov to Dec 2026 | First fully designed case, 7-inch screen | Built and ran |
