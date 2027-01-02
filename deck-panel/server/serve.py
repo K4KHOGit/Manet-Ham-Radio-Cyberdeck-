@@ -305,7 +305,7 @@ def log_export(rows, day=None):
         f.write("MANET field log K4KHO\n<ADIF_VER:5>3.1.4 <PROGRAMID:10>MANET-LOG <EOH>\n")
         for r in rows:
             fld = {"CALL": r["call"], "QSO_DATE": r["date"], "TIME_ON": r["time"], "BAND": r["band"], "FREQ": "%.4f" % (r["freq"] / 1e6) if r["freq"] else "",
-                   "MODE": r["mode"], "RST_SENT": r["sent"], "RST_RCVD": r["rcvd"], "STATION_CALLSIGN": r["me"],
+                   "MODE": r["mode"], "MY_RIG": r.get("rig", ""), "RST_SENT": r["sent"], "RST_RCVD": r["rcvd"], "STATION_CALLSIGN": r["me"],
                    "MY_SOTA_REF": r["myref"] if r["kind"] == "SOTA" else "", "SOTA_REF": r["ref"] if r["kind"] == "SOTA" else "",
                    "MY_SIG": "POTA" if r["kind"] == "POTA" else "", "MY_SIG_INFO": r["myref"] if r["kind"] == "POTA" else "",
                    "SIG": "POTA" if r["kind"] == "POTA" and r["ref"] else "", "SIG_INFO": r["ref"] if r["kind"] == "POTA" else "", "COMMENT": r["note"]}
@@ -320,9 +320,17 @@ def log_action(path, d):
     if path == "/log/add":
         call = clean(d.get("call"), 14)
         if not re.fullmatch(r"[A-Z0-9/]{3,14}", call): return False, "Enter a callsign first."
-        now = time.gmtime(); hz = state["freq"] or 0
+        now = time.gmtime()
+        try: mhz = float(d.get("mhz") or 0)
+        except (TypeError, ValueError): mhz = 0
+        if d.get("src") == "manual":
+            hz = int(round(mhz * 1e6)) if 0.1 < mhz < 6000 else 0
+            if not hz and not clean(d.get("band"), 5): return False, "Enter a frequency or pick a band."
+        else:
+            hz = state["freq"] or 0
+            if not hz: return False, "No frequency from the TX-500. Tap SOURCE to switch to MANUAL."
         r = {"id": int(time.time() * 1000), "date": time.strftime("%Y%m%d", now), "time": time.strftime("%H%M%S", now),
-             "call": call, "freq": hz, "band": band_of(hz) or clean(d.get("band"), 5), "mode": clean(d.get("mode"), 6) or "CW",
+             "call": call, "freq": hz, "band": band_of(hz) or clean(d.get("band"), 5).lower(), "rig": clean(d.get("rig"), 12), "mode": clean(d.get("mode"), 6) or "CW",
              "sent": clean(d.get("sent"), 3) or "599", "rcvd": clean(d.get("rcvd"), 3) or "599", "kind": clean(d.get("kind"), 5) or "SOTA",
              "myref": clean(d.get("myref"), 16), "ref": clean(d.get("ref"), 16), "me": clean(d.get("me"), 12) or "K4KHO",
              "note": clean(d.get("note"), 40, r"[^A-Z0-9/\-.+ ?]")}

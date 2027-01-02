@@ -8,7 +8,7 @@ button{min-height:54px;border:1px solid;border-radius:10px;font:bold 16px "DejaV
 #top{display:flex;justify-content:space-between;align-items:baseline;border:1px solid;border-radius:10px;padding:5px 10px}
 #top b{font-size:22px}#cnt{font-size:15px}
 input{width:100%;min-height:60px;border:2px solid;border-radius:10px;font:bold 30px "DejaVu Sans Mono",monospace;padding:0 10px;text-transform:uppercase;user-select:text}
-#ref2{font-size:20px;min-height:46px}
+#ref2{font-size:20px;min-height:46px}#mhz{font-size:22px;min-height:54px}#bandrow{flex-wrap:wrap}#bandrow button{flex:1 0 18%;min-height:46px;font-size:15px}body.rig #mhz,body.rig #bandrow{display:none}body.rig #src{flex:1 1 100%!important}
 #go{min-height:70px;font-size:24px}
 #list{flex:1;min-height:0;overflow-y:auto;border:1px solid;border-radius:10px;padding:2px 6px}
 .q{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid;font-size:16px;white-space:nowrap}.q b{flex:1;font-size:18px;overflow:hidden;text-overflow:ellipsis}
@@ -19,23 +19,28 @@ input{width:100%;min-height:60px;border:2px solid;border-radius:10px;font:bold 3
 <div id=top><b id=fq>--.---</b><span id=utc>--:--Z</span><span id=cnt>0</span></div>
 <div class=row id=kind><button data-k=SOTA>SOTA</button><button data-k=POTA>POTA</button><button data-k=GEN>GENERAL</button></div>
 <div class=row><button id=myref></button></div>
+<div class=row><button id=src style="flex:0 0 38%"></button><input id=mhz placeholder="MHz e.g. 146.520" inputmode=decimal autocomplete=off></div>
+<div class=row id=bandrow></div>
 <input id=call placeholder="THEIR CALL" autocomplete=off autocapitalize=characters spellcheck=false>
 <div class=row id=mode><button data-m=CW>CW</button><button data-m=FT8>FT8</button><button data-m=SSB>SSB</button><button data-m=FM>FM</button></div>
 <div class=row><button id=sent></button><button id=rcvd></button></div>
 <input id=ref2 placeholder="THEIR SUMMIT / PARK (optional)" autocomplete=off spellcheck=false>
 <button id=go>LOG IT</button>
-<div id=note>Time, frequency and band come from the radio. Nothing here transmits.</div>
+<div id=note>SOURCE: TX-500 reads the radio. MANUAL: type MHz or tap a band (2 m, 70 cm, any radio). Nothing here transmits.</div>
 <div id=list></div>
 <div class=row><button onclick="location.href='/'">HOME</button><button id=undo>UNDO LAST</button><button onclick="manetColor()">COLOR</button><button onclick="fetch('/open/close',{method:'POST'})">CLOSE</button></div>
 <script>
 const $=id=>document.getElementById(id),say=t=>$('note').textContent=t;
-let K=localStorage.logKind||'SOTA',MO=localStorage.logMode||'CW',SE='599',RC='599',undoArm=false,last=[];
+let SRC=localStorage.logSrc||'radio',BAND='',K=localStorage.logKind||'SOTA',MO=localStorage.logMode||'CW',SE='599',RC='599',undoArm=false,last=[];
 const RST={CW:['599','579','559','339'],FT8:['-10','-15','-20','+00'],SSB:['59','57','55','33'],FM:['59','57','55','33']};
 const fix=()=>{if(!RST[MO].includes(SE))SE=RST[MO][0];if(!RST[MO].includes(RC))RC=RST[MO][0]};
-function paint(){for(const b of $('kind').children)b.classList.toggle('on',b.dataset.k===K);for(const b of $('mode').children)b.classList.toggle('on',b.dataset.m===MO);
+function paint(){document.body.classList.toggle('rig',SRC==='radio');$('src').textContent=SRC==='radio'?'SOURCE: TX-500':'SOURCE: MANUAL';for(const b of $('bandrow').children)b.classList.toggle('on',b.dataset.b===BAND);for(const b of $('kind').children)b.classList.toggle('on',b.dataset.k===K);for(const b of $('mode').children)b.classList.toggle('on',b.dataset.m===MO);
  fix();$('sent').textContent='SENT '+SE;$('rcvd').textContent='RCVD '+RC;const r=localStorage.cwRef||'SET-REF';$('myref').textContent=K==='GEN'?'HOME / GENERAL (no reference)':'MY '+(K==='POTA'?'PARK ':'SUMMIT ')+r;count()}
 function count(){const r=localStorage.cwRef||'';const n=last.filter(x=>x.kind===K&&(K==='GEN'||x.myref===r)).length;const need=K==='SOTA'?4:K==='POTA'?10:0;
  $('cnt').textContent=need?n+'/'+need+(n>=need?' DONE':''):n+' QSO'}
+for(const b of ['160m','80m','40m','30m','20m','17m','15m','12m','10m','6m','2m','70cm']){const x=document.createElement('button');x.textContent=b;x.dataset.b=b;x.onclick=()=>{BAND=BAND===b?'':b;paint()};$('bandrow').append(x)}
+$('src').onclick=()=>{SRC=SRC==='radio'?'manual':'radio';localStorage.logSrc=SRC;paint()};
+$('mhz').addEventListener('input',()=>{const m=parseFloat($('mhz').value);const B=[[1.8,2,'160m'],[3.5,4,'80m'],[7,7.3,'40m'],[10.1,10.15,'30m'],[14,14.35,'20m'],[18.068,18.168,'17m'],[21,21.45,'15m'],[24.89,24.99,'12m'],[28,29.7,'10m'],[50,54,'6m'],[144,148,'2m'],[420,450,'70cm']];const f=B.find(x=>m>=x[0]&&m<=x[1]);if(f){BAND=f[2];paint()}});
 for(const b of $('kind').children)b.onclick=()=>{K=b.dataset.k;localStorage.logKind=K;paint()};
 for(const b of $('mode').children)b.onclick=()=>{MO=b.dataset.m;localStorage.logMode=MO;paint()};
 const cyc=(v)=>{const a=RST[MO];return a[(a.indexOf(v)+1)%a.length]};
@@ -44,13 +49,13 @@ $('myref').onclick=()=>{if(K==='GEN')return;const v=prompt('Your summit or park 
 $('go').onclick=async()=>{const call=$('call').value.toUpperCase().replace(/[^A-Z0-9\/]/g,'');if(call.length<3){say('Type their call first.');$('call').focus();return}
  if(K!=='GEN'&&!localStorage.cwRef){say('Set MY SUMMIT / PARK first (tap it).');return}
  const me='K4KHO'+(localStorage.cwP==='1'?'/P':'');
- try{const r=await (await fetch('/log/add',{method:'POST',body:JSON.stringify({call,mode:MO,sent:SE,rcvd:RC,kind:K,myref:K==='GEN'?'':localStorage.cwRef,ref:$('ref2').value,me})})).json();
-  say(r.msg);if(r.ok){$('call').value='';$('ref2').value='';SE=RST[MO][0];RC=RST[MO][0];paint();load()}}catch(e){say('Screen server not answering: write it on paper!')}};
+ try{const r=await (await fetch('/log/add',{method:'POST',body:JSON.stringify({call,mode:MO,sent:SE,rcvd:RC,kind:K,myref:K==='GEN'?'':localStorage.cwRef,src:SRC,mhz:$('mhz').value,band:BAND,rig:SRC==='radio'?'TX500':'',ref:$('ref2').value,me})})).json();
+  say(r.msg);if(r.ok){$('call').value='';/* keep MHz and band for the next contact */$('ref2').value='';SE=RST[MO][0];RC=RST[MO][0];paint();load()}}catch(e){say('Screen server not answering: write it on paper!')}};
 $('call').addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click()});
 $('undo').onclick=async()=>{if(!undoArm){undoArm=true;$('undo').textContent='SURE?';setTimeout(()=>{undoArm=false;$('undo').textContent='UNDO LAST'},4000);return}
  undoArm=false;$('undo').textContent='UNDO LAST';const r=await (await fetch('/log/undo',{method:'POST',body:'{}'})).json();say(r.msg);load()};
 async function load(){try{const s=await (await fetch('/logstate')).json();last=s.rows;
- $('fq').textContent=s.freq?(s.freq/1e6).toFixed(3)+' '+s.band:'NO RADIO';$('utc').textContent=s.utc+'Z';
+ $('fq').textContent=SRC==='manual'?($('mhz').value?(+$('mhz').value).toFixed(3)+' '+BAND:(BAND||'MANUAL')):s.freq?(s.freq/1e6).toFixed(3)+' '+s.band:'NO RADIO';$('utc').textContent=s.utc+'Z';
  const L=$('list');L.textContent='';for(const x of s.rows.slice().reverse()){const q=document.createElement('div');q.className='q';
   const t=document.createElement('span');t.textContent=x.time.slice(0,2)+':'+x.time.slice(2,4);const b=document.createElement('b');b.textContent=x.call+(x.ref?' '+x.ref:'');
   const m=document.createElement('span');m.textContent=x.band+' '+x.mode+' '+x.sent+'/'+x.rcvd;q.append(t,b,m);L.append(q)}
