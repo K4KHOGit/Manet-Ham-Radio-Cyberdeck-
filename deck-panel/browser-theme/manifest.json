@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "K4KHO MANET Theme",
+  "version": "2.0",
+  "description": "MANET green/amber/red on black for the local Pat (8080) and XARA (8092) pages. Colour comes from the MANET panel (127.0.0.1:8095/theme).",
+  "host_permissions": ["http://127.0.0.1:8095/*"],
+  "content_scripts": [{
+    "matches": ["http://127.0.0.1:8080/*", "http://localhost:8080/*"],
+    "css": ["manet-vars.css", "pat-dark.css"], "js": ["manet-theme.js"], "run_at": "document_start"
+  }, {
+    "matches": ["http://127.0.0.1:8092/*"],
+    "css": ["manet-vars.css", "xara.css"], "js": ["manet-theme.js"], "run_at": "document_start"
+  }]
+}

@@ -114,6 +114,12 @@ This is listening only. Nothing is sent to a satellite.
 
 *The V5 prototype running on December 27, 2026. Screen text blurred.*
 
+## January 1, 2027: one touch panel
+
+The deck now runs from a single portrait touch panel: FT8 through JTDX, JS8, a CW decoder, CW scripts with dits and
+dahs, a SOTA / POTA log, Winlink with XARA, GPS, mesh and a window list. It has an outdoor black-on-white colour.
+Some transmit buttons are not yet tested on the air. See [`deck-panel/`](deck-panel).
+
 ## Versions
 
 | Version | When | What changed | Status |
@@ -141,6 +147,7 @@ This is listening only. Nothing is sent to a satellite.
 | `stl/v5/`, `stl/v4/` | Older print files |
 | `stl/print/`, `stl/assembly/`, `stl/bases/` | V3 print files |
 | `scripts/` | Python that made the V3 bases |
+| `deck-panel/` | The touch panel software (January 1, 2027) |
 
 The deck's software is in [pull request #2](https://github.com/K4KHOGit/Manet-Ham-Radio-Cyberdeck-/pull/2).
 

@@ -1,0 +1,36 @@
+<!doctype html><meta charset=utf-8><title>MANET windows</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;user-select:none}
+html,body{height:100%;overflow:hidden}
+body{display:flex;flex-direction:column;gap:8px;padding:8px 10px}
+h1{font-size:22px}h1 small{display:block;font-size:13px;font-weight:normal}
+#list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.w{display:flex;gap:6px;align-items:stretch}
+.w .t{flex:1;min-height:64px;text-align:left;padding:4px 12px;font:bold 19px "DejaVu Sans Mono",monospace;border:1px solid;border-radius:10px;overflow:hidden}
+.w .t small{display:block;font-weight:normal;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w .x{flex:0 0 78px;border-radius:10px;font:bold 15px "DejaVu Sans Mono",monospace;background:#300!important;color:#ff8b7e!important;border:1px solid #ff5b5b!important}
+.w .x.arm{background:#c07000!important;color:#000!important}
+#note{min-height:60px;font-size:14px;line-height:1.35;padding:8px 12px;border:1px solid;border-radius:10px}
+#bar{display:flex;gap:6px}#bar button{flex:1;min-height:58px;border:1px solid;border-radius:10px;font:bold 17px "DejaVu Sans Mono",monospace}
+</style>
+<link rel=stylesheet href=/manet-theme.css><script src=/manet-theme.js defer></script>
+<style>.w .t{background:var(--box);color:var(--fg);border-color:var(--dim)}.w .t small{color:var(--dim)}#note{background:var(--box);border-color:var(--line)}</style>
+<h1>OPEN WINDOWS<small>Tap a window to bring it to the front &middot; CLOSE twice to close it</small></h1>
+<div id=list></div>
+<div id=note>Closing JTDX, JS8Call or XARA this way is like clicking their X: they stop cleanly. Use STOP buttons for the radio if in doubt.</div>
+<div id=bar><button onclick="location.href='/'">HOME</button><button onclick="load()">REFRESH</button><button onclick="manetColor()">COLOR</button></div>
+<script>
+const $=id=>document.getElementById(id),note=t=>$('note').textContent=t;let armed=null,shown='';
+async function act(kind,title){try{return (await (await fetch('/win/'+kind,{method:'POST',body:JSON.stringify({title})})).json()).ok}catch(e){return false}}
+async function load(){let w=[];try{w=await (await fetch('/winlist')).json()}catch(e){note('Screen server not answering.');return}
+ const key=JSON.stringify(w);if(key===shown)return;shown=key;const L=$('list');L.textContent='';
+ if(!w.length){L.textContent='No windows open.';return}
+ for(const x of w){const r=document.createElement('div');r.className='w';
+  const t=document.createElement('button');t.className='t';t.textContent=x.name;const s=document.createElement('small');s.textContent=x.title.replace(/\s{2,}/g,' ');t.append(s);
+  t.onclick=async()=>note(await act('focus',x.title)?'Brought to front: '+x.name+'. Use the MANET Home icon to come back.':'Could not switch to that window.');
+  const c=document.createElement('button');c.className='x';c.textContent='CLOSE';
+  c.onclick=async()=>{if(armed!==c){if(armed){armed.classList.remove('arm');armed.textContent='CLOSE'}armed=c;c.classList.add('arm');c.textContent='SURE?';note('Tap SURE? to close '+x.name+'.');return}
+   armed=null;note(await act('close',x.title)?'Closed: '+x.name:'Could not close it.');shown='';setTimeout(load,800)};
+  if(x.title==='Claude-Instructor'){t.querySelector('small').textContent='Bashiri terminal (cannot be closed here)';r.append(t)}else r.append(t,c);L.append(r)}}
+load();setInterval(load,3000);
+</script>

@@ -1,0 +1,59 @@
+<!doctype html><meta charset=utf-8><title>MANET log</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;user-select:none}
+html,body{height:100%;overflow:hidden}
+body{display:flex;flex-direction:column;gap:6px;padding:6px 8px;font-family:"DejaVu Sans Mono",monospace}
+.row{display:flex;gap:5px}.row>*{flex:1}
+button{min-height:54px;border:1px solid;border-radius:10px;font:bold 16px "DejaVu Sans Mono",monospace}
+#top{display:flex;justify-content:space-between;align-items:baseline;border:1px solid;border-radius:10px;padding:5px 10px}
+#top b{font-size:22px}#cnt{font-size:15px}
+input{width:100%;min-height:60px;border:2px solid;border-radius:10px;font:bold 30px "DejaVu Sans Mono",monospace;padding:0 10px;text-transform:uppercase;user-select:text}
+#ref2{font-size:20px;min-height:46px}
+#go{min-height:70px;font-size:24px}
+#list{flex:1;min-height:0;overflow-y:auto;border:1px solid;border-radius:10px;padding:2px 6px}
+.q{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid;font-size:16px;white-space:nowrap}.q b{flex:1;font-size:18px;overflow:hidden;text-overflow:ellipsis}
+#note{font-size:14px;min-height:22px}
+</style>
+<link rel=stylesheet href=/manet-theme.css><script src=/manet-theme.js defer></script>
+<style>button,#top,#list,input{background:var(--box);border-color:var(--dim);color:var(--fg)}button.on{background:var(--hi);border-color:var(--fg)}.q{border-color:var(--line)}.q span{color:var(--dim)}#go{border-color:var(--fg);border-width:2px}#note{color:var(--text)}</style>
+<div id=top><b id=fq>--.---</b><span id=utc>--:--Z</span><span id=cnt>0</span></div>
+<div class=row id=kind><button data-k=SOTA>SOTA</button><button data-k=POTA>POTA</button><button data-k=GEN>GENERAL</button></div>
+<div class=row><button id=myref></button></div>
+<input id=call placeholder="THEIR CALL" autocomplete=off autocapitalize=characters spellcheck=false>
+<div class=row id=mode><button data-m=CW>CW</button><button data-m=FT8>FT8</button><button data-m=SSB>SSB</button><button data-m=FM>FM</button></div>
+<div class=row><button id=sent></button><button id=rcvd></button></div>
+<input id=ref2 placeholder="THEIR SUMMIT / PARK (optional)" autocomplete=off spellcheck=false>
+<button id=go>LOG IT</button>
+<div id=note>Time, frequency and band come from the radio. Nothing here transmits.</div>
+<div id=list></div>
+<div class=row><button onclick="location.href='/'">HOME</button><button id=undo>UNDO LAST</button><button onclick="manetColor()">COLOR</button><button onclick="fetch('/open/close',{method:'POST'})">CLOSE</button></div>
+<script>
+const $=id=>document.getElementById(id),say=t=>$('note').textContent=t;
+let K=localStorage.logKind||'SOTA',MO=localStorage.logMode||'CW',SE='599',RC='599',undoArm=false,last=[];
+const RST={CW:['599','579','559','339'],FT8:['-10','-15','-20','+00'],SSB:['59','57','55','33'],FM:['59','57','55','33']};
+const fix=()=>{if(!RST[MO].includes(SE))SE=RST[MO][0];if(!RST[MO].includes(RC))RC=RST[MO][0]};
+function paint(){for(const b of $('kind').children)b.classList.toggle('on',b.dataset.k===K);for(const b of $('mode').children)b.classList.toggle('on',b.dataset.m===MO);
+ fix();$('sent').textContent='SENT '+SE;$('rcvd').textContent='RCVD '+RC;const r=localStorage.cwRef||'SET-REF';$('myref').textContent=K==='GEN'?'HOME / GENERAL (no reference)':'MY '+(K==='POTA'?'PARK ':'SUMMIT ')+r;count()}
+function count(){const r=localStorage.cwRef||'';const n=last.filter(x=>x.kind===K&&(K==='GEN'||x.myref===r)).length;const need=K==='SOTA'?4:K==='POTA'?10:0;
+ $('cnt').textContent=need?n+'/'+need+(n>=need?' DONE':''):n+' QSO'}
+for(const b of $('kind').children)b.onclick=()=>{K=b.dataset.k;localStorage.logKind=K;paint()};
+for(const b of $('mode').children)b.onclick=()=>{MO=b.dataset.m;localStorage.logMode=MO;paint()};
+const cyc=(v)=>{const a=RST[MO];return a[(a.indexOf(v)+1)%a.length]};
+$('sent').onclick=()=>{SE=cyc(SE);paint()};$('rcvd').onclick=()=>{RC=cyc(RC);paint()};
+$('myref').onclick=()=>{if(K==='GEN')return;const v=prompt('Your summit or park reference:',localStorage.cwRef||'');if(v){localStorage.cwRef=v.toUpperCase().trim();paint()}};
+$('go').onclick=async()=>{const call=$('call').value.toUpperCase().replace(/[^A-Z0-9\/]/g,'');if(call.length<3){say('Type their call first.');$('call').focus();return}
+ if(K!=='GEN'&&!localStorage.cwRef){say('Set MY SUMMIT / PARK first (tap it).');return}
+ const me='K4KHO'+(localStorage.cwP==='1'?'/P':'');
+ try{const r=await (await fetch('/log/add',{method:'POST',body:JSON.stringify({call,mode:MO,sent:SE,rcvd:RC,kind:K,myref:K==='GEN'?'':localStorage.cwRef,ref:$('ref2').value,me})})).json();
+  say(r.msg);if(r.ok){$('call').value='';$('ref2').value='';SE=RST[MO][0];RC=RST[MO][0];paint();load()}}catch(e){say('Screen server not answering: write it on paper!')}};
+$('call').addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click()});
+$('undo').onclick=async()=>{if(!undoArm){undoArm=true;$('undo').textContent='SURE?';setTimeout(()=>{undoArm=false;$('undo').textContent='UNDO LAST'},4000);return}
+ undoArm=false;$('undo').textContent='UNDO LAST';const r=await (await fetch('/log/undo',{method:'POST',body:'{}'})).json();say(r.msg);load()};
+async function load(){try{const s=await (await fetch('/logstate')).json();last=s.rows;
+ $('fq').textContent=s.freq?(s.freq/1e6).toFixed(3)+' '+s.band:'NO RADIO';$('utc').textContent=s.utc+'Z';
+ const L=$('list');L.textContent='';for(const x of s.rows.slice().reverse()){const q=document.createElement('div');q.className='q';
+  const t=document.createElement('span');t.textContent=x.time.slice(0,2)+':'+x.time.slice(2,4);const b=document.createElement('b');b.textContent=x.call+(x.ref?' '+x.ref:'');
+  const m=document.createElement('span');m.textContent=x.band+' '+x.mode+' '+x.sent+'/'+x.rcvd;q.append(t,b,m);L.append(q)}
+ if(!s.rows.length)L.textContent='No contacts yet today (UTC).';count()}catch(e){$('fq').textContent='SERVER?'}}
+paint();load();setInterval(load,5000);
+</script>

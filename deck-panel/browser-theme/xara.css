@@ -1,0 +1,11 @@
+/* XARA modem screen in MANET colours. XARA is built on CSS variables, so only those change. */
+:root, :root.manet-green, :root.manet-amber, :root.manet-red, :root.manet-day {
+  --bg:var(--m-box) !important; --card:var(--m-box) !important; --line:var(--m-line) !important; --text:var(--m-text) !important;
+  --dim:var(--m-dim) !important; --accent:var(--m-fg) !important; --bar:#111 !important; --led-off:#1a1a1a !important;
+  --good:var(--m-fg) !important; color-scheme: dark !important;
+}
+body { font-family: "DejaVu Sans Mono", monospace !important; }
+.brand, h2 { color: var(--m-fg) !important; }
+.card, header { border-color: var(--m-line) !important; }
+.btn { background: var(--m-box) !important; color: var(--m-fg) !important; border: 1px solid var(--m-dim) !important; }
+.btn.danger { background: #8b0000 !important; color: #fff !important; border-color: #ff5b5b !important; }

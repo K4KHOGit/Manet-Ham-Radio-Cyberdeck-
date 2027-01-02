@@ -1,0 +1,104 @@
+<!doctype html><meta charset=utf-8><title>MANET CW scripts</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;user-select:none}
+html,body{height:100%;overflow:hidden}
+body{display:flex;flex-direction:column;gap:6px;padding:6px 8px}
+h1{font-size:20px}h1 small{display:block;font-size:12px;font-weight:normal}
+#tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}#tabs button{font-size:14px!important;padding:0 2px}
+.abc{display:grid;grid-template-columns:1fr 1fr;gap:5px}.abc div{border:1px solid;border-radius:8px;padding:4px 8px;display:flex;align-items:center;gap:10px}.abc b{font:bold 30px "DejaVu Sans Mono",monospace;min-width:26px}.abc span{font:bold 24px "DejaVu Sans Mono",monospace;letter-spacing:2px}
+#tabs button,#set button,#bar button{min-height:60px;border:1px solid;border-radius:10px;font:bold 17px "DejaVu Sans Mono",monospace}
+#set{display:flex;gap:5px}#set button{flex:1;min-height:50px;font-size:14px}
+#list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.s{border:1px solid;border-radius:10px;padding:7px 10px}
+.s i{display:block;font-style:normal;font-size:13px}
+.s b{display:block;font:bold 26px/1.25 "DejaVu Sans Mono",monospace;word-break:break-word}
+.s u{display:none;text-decoration:none;font:bold 19px/1.35 "DejaVu Sans Mono",monospace;word-break:break-word;margin-top:4px;letter-spacing:1px}
+body.dits .s u{display:block}
+.s.you b{color:#fff}.g u{grid-column:1/-1;display:none;font:bold 17px "DejaVu Sans Mono",monospace;text-decoration:none;margin-bottom:6px}body.dits .g u{display:block}.s.them{opacity:.85}.s.them b{font-size:22px}
+.g{display:grid;grid-template-columns:auto 1fr;gap:10px 12px;font:20px "DejaVu Sans Mono",monospace;align-items:baseline}.g b{font-size:22px}
+.ml{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:3px}.mw{display:flex;gap:7px}.mc{display:flex;flex-direction:column;align-items:center;min-width:14px}
+.mc b{font:bold 24px/1.1 "DejaVu Sans Mono",monospace!important;display:block}.mk{display:flex;gap:3px;height:9px;margin-top:3px}
+.mk i{display:block;height:7px;border-radius:2px;width:7px}.mk i.h{width:18px}body:not(.dits) .mk{display:none}
+.s.them .mc b{font-size:20px!important}
+.s.ph{padding:3px 10px 4px}.s.ph i{font-size:15px;margin-top:1px}.s.ph .mc b{font-size:22px!important}#list:has(.ph){gap:4px}
+#bar{display:flex;gap:6px}#bar button{flex:1}
+</style>
+<link rel=stylesheet href=/manet-theme.css><script src=/manet-theme.js defer></script>
+<style>.mk i{background:var(--fg)}.s.them .mk i{background:var(--dim)}.abc div{background:var(--box);border-color:var(--line)}.abc b{color:#fff}.abc span{color:var(--fg)}#tabs button,#set button,.s{background:var(--box);border-color:var(--line);color:var(--fg)}#tabs button.on{background:var(--hi);border-color:var(--fg)}.s i,.s u{color:var(--dim)}.s.you{border-color:var(--fg)}</style>
+<h1>CW SCRIPTS<small>Reference only &middot; does not key the radio &middot; what YOU send</small></h1>
+<div id=tabs></div>
+<div id=set><button id=sref></button><button id=sst></button><button id=sp></button><button id=sd>DITS</button></div>
+<div id=list></div>
+<div id=bar><button onclick="location.href='/'">HOME</button><button onclick="manetColor()">COLOR</button><button onclick="fetch('/open/close',{method:'POST'})">CLOSE</button></div>
+<script>
+const $=id=>document.getElementById(id);
+let S={ref:localStorage.cwRef||'SET-REF',st:localStorage.cwSt||'ST',p:localStorage.cwP==='1',tab:(location.hash.slice(1)in{abc:1,sota:1,chase:1,pota:1,qso:1,words:1,pro:1}?location.hash.slice(1):localStorage.cwTab||'sota')};
+const ME=()=>'K4KHO'+(S.p?'/P':'');
+const M={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..',
+ '0':'-----','1':'.----','2':'..---','3':'...--','4':'....-','5':'.....','6':'-....','7':'--...','8':'---..','9':'----.','/':'-..-.','?':'..--..','=':'-...-','.':'.-.-.-',',':'--..--'};
+const PRO={AR:'.-.-.',SK:'...-.-',BT:'-...-',KN:'-.--.',AS:'.-...',BK:'-...-.-',HH:'........'};
+const sym=p=>p.replace(/\./g,'•').replace(/-/g,'▬');
+const dits=t=>t.toUpperCase().split(/\s+/).filter(Boolean).map(w=>PRO[w]&&w.length===2&&/^(AR|SK|BT|KN|AS|HH)$/.test(w)?sym(PRO[w]):w.split('').map(c=>M[c]?sym(M[c]):'').filter(Boolean).join('  ')).join('   |   ');
+// [who, note, text]  who: you | them | tip
+const T={
+abc:{n:'ALPHABET',abc:1},
+sota:{n:'SOTA ACT',d:()=>[
+ ['you','Check the frequency first','QRL?'],
+ ['you','Call CQ (repeat 2-3 times, listen)',`CQ SOTA CQ SOTA DE ${ME()} ${ME()} K`],
+ ['them','A chaser sends their call','W1ABC'],
+ ['you','Report (send the call back so they know)',`W1ABC GM 5NN 5NN ${S.st} BK`],
+ ['them','Chaser reports back','BK TU 5NN 5NN ME BK'],
+ ['you','Close and call again',`TU 73 EE QRZ SOTA DE ${ME()} K`],
+ ['you','Send the summit when asked REF? / SUM?',`REF ${S.ref} ${S.ref}`],
+ ['them','Only part of a call copied','W1? or AGN?'],
+ ['you','Ask the partial call again','W1? AGN'],
+ ['tip','SOTA needs 4 QSOs to qualify the summit. Log time (UTC), call, band, mode, RST.','']]},
+chase:{n:'CHASE',d:()=>[
+ ['them','You hear an activator','CQ SOTA DE W4XYZ/P K'],
+ ['you','Send your call ONCE, then listen',`${ME()}`],
+ ['them','Activator answers you',`${ME()} 5NN 5NN NC BK`],
+ ['you','Quick report back',`BK TU 5NN 5NN ${S.st} ${S.st} BK`],
+ ['them','Activator closes','TU 73 EE'],
+ ['you','Two dits to say goodbye','EE'],
+ ['you','Need their reference?','REF? or PARK?'],
+ ['you','Did not copy? Ask again','AGN? or RPT?'],
+ ['tip','Chasing: short and fast. Do not ragchew in a pileup. Check spots on sotawatch.org / pota.app.','']]},
+pota:{n:'POTA ACT',d:()=>[
+ ['you','Check the frequency first','QRL?'],
+ ['you','Call CQ',`CQ POTA CQ POTA DE ${ME()} ${ME()} K`],
+ ['them','Hunter sends their call','W1ABC'],
+ ['you','Report',`W1ABC TU 5NN 5NN ${S.st} BK`],
+ ['them','Hunter reports back','BK TU 5NN NY BK'],
+ ['you','Close and call again',`TU 73 QRZ POTA DE ${ME()}`],
+ ['you','Park reference when asked',`PARK ${S.ref} ${S.ref}`],
+ ['tip','POTA needs 10 QSOs for a valid activation. Set the REF button to your park number.','']]},
+qso:{n:'RAGCHEW',d:()=>[
+ ['you','Answer a CQ',`W1ABC DE ${ME()} ${ME()} K`],
+ ['you','First exchange',`W1ABC DE K4KHO GM TNX CALL UR RST 579 579 QTH ${S.st} ${S.st} NAME OP OP HW? W1ABC DE K4KHO KN`],
+ ['you','Rig and weather',`RIG TX500 PWR 10W ANT WHIP WX COLD`],
+ ['you','Sign off',`TNX FER QSO 73 GL W1ABC DE K4KHO SK EE`],
+ ['tip','KN = only the station I am working. K = anyone. BK = back to you quickly.','']]},
+words:{n:'PHRASES',g:[['QRL?','Is this frequency in use?'],['QRS','Send slower'],['QRQ','Send faster'],['AGN?','Again?'],['RPT','Repeat'],['PSE','Please'],['TU / TNX','Thank you'],['5NN','599 (perfect report)'],['UR','Your'],['R','Received / roger'],['FB','Fine business (great)'],['HW?','How copy?'],['QTH','Location'],['QRZ?','Who is calling?'],['QSY','Change frequency'],['QRP','Low power'],['WX','Weather'],['ES','And'],['OM / YL','Old man / young lady'],['GM GA GE','Good morning / afternoon / evening'],['CL','Closing station'],['NR?','Number?'],['REF? SUM?','Summit reference?'],['PARK?','Park reference?'],['CALL?','Your call?'],['SRI','Sorry'],['73','Best regards'],['EE','Dit dit: goodbye']]},
+pro:{n:'PROSIGNS',g:[['K','Go ahead, anyone'],['KN','Go ahead, only you'],['BK','Break, back to you'],['AR','End of message (.-.-.)'],['SK','End of contact (...-.-)'],['BT','Pause / new paragraph (-...-)'],['AS','Wait (.-...)'],['?','Repeat / question'],['HH','Error (8 dits)'],['CUT N','9'],['CUT T','0'],['CUT A','1'],['CUT E','5'],['5NN','= 599'],['RST','Readability 1-5, Strength 1-9, Tone 1-9']]}};
+function mline(text){const L=document.createElement('div');L.className='ml';
+ for(const w of text.toUpperCase().split(/\s+/).filter(Boolean)){const W=document.createElement('div');W.className='mw';
+  const pro=/^(AR|SK|BT|KN|AS|HH)$/.test(w)&&PRO[w];
+  for(const c of pro?[w]:w.split('')){const C=document.createElement('div');C.className='mc';const b=document.createElement('b');b.textContent=c;const k=document.createElement('div');k.className='mk';
+   for(const e of (pro||M[c]||'')){const i=document.createElement('i');if(e==='-')i.className='h';k.append(i)}C.append(b,k);W.append(C)}
+  L.append(W)}return L}
+function btn(){ $('sref').textContent='REF '+S.ref;$('sst').textContent='STATE '+S.st;$('sp').textContent=S.p?'/P ON':'/P OFF';$('sd').textContent=document.body.classList.contains('dits')?'DITS ON':'DITS'}
+function draw(){const L=$('list');L.textContent='';for(const b of $('tabs').children)b.classList.toggle('on',b.dataset.k===S.tab);
+ const t=T[S.tab];
+ if(t.abc){const g=document.createElement('div');g.className='abc';for(const c of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/?.,='){const d=document.createElement('div');const b=document.createElement('b');b.textContent=c;const k=document.createElement('div');k.className='mk';k.style.height='12px';for(const e of M[c]){const i=document.createElement('i');i.style.height='10px';i.style.width=e==='-'?'26px':'10px';if(e==='-')i.className='h';k.append(i)}d.append(b,k);g.append(d)}L.append(g);L.scrollTop=0;return}
+ if(t.g){for(const [a,b] of t.g){const s=document.createElement('div');s.className='s ph';const i=document.createElement('i');i.textContent=b;s.append(mline(a.replace(/^CUT /,'').replace(/[()]/g,'').replace(/ \/ /g,' ')),i);L.append(s)}return}
+ for(const [who,note,text] of t.d()){if(who==='them')continue;const s=document.createElement('div');s.className='s '+who;const i=document.createElement('i');i.textContent=(who==='you'?'YOU  ':who==='them'?'THEM  ':'TIP  ')+note;s.append(i);
+  if(text)s.append(mline(text));L.append(s)}
+ L.scrollTop=0}
+for(const k in T){const b=document.createElement('button');b.textContent=T[k].n;b.dataset.k=k;b.onclick=()=>{S.tab=k;localStorage.cwTab=k;draw()};$('tabs').append(b)}
+$('sref').onclick=()=>{const v=prompt('Summit or park reference (summit like W4G/XX-000, park like US-0000):',S.ref);if(v){S.ref=v.toUpperCase().trim();localStorage.cwRef=S.ref;btn();draw()}};
+$('sst').onclick=()=>{const v=prompt('State or area you send in reports:',S.st);if(v){S.st=v.toUpperCase().trim();localStorage.cwSt=S.st;btn();draw()}};
+$('sp').onclick=()=>{S.p=!S.p;localStorage.cwP=S.p?'1':'0';btn();draw()};
+$('sd').onclick=()=>{localStorage.cwDits=document.body.classList.toggle('dits')?'1':'0';btn()};
+if(localStorage.cwDits!=='0')document.body.classList.add('dits');
+btn();draw();
+</script>

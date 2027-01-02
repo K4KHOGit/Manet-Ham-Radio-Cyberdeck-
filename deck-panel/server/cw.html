@@ -1,0 +1,35 @@
+<!doctype html><meta charset=utf-8><title>MANET CW</title>
+<style>*{box-sizing:border-box;margin:0;padding:0;user-select:none}
+html,body{height:100%;overflow:hidden;background:#07100d;color:#cfe9d8;font:16px "DejaVu Sans",sans-serif}
+body{display:flex;flex-direction:column;gap:8px;padding:8px 10px}
+h1{font-size:22px;color:#b9f0d0}h1 small{display:block;font-size:13px;color:#8aa89a;font-weight:normal}
+.card{background:#13221c;border:1px solid #28443a;border-radius:10px;padding:8px 12px}.card span{font-size:13px;color:#8aa89a;font-weight:bold}
+.ok{color:#7fe3a8}.warn{color:#ffc773}.bad{color:#ff8b7e}
+#freq{font:44px "DejaVu Sans Mono",monospace;color:#bff0d2}#tx{float:right;font-size:18px;font-weight:bold}
+.big{width:100%;min-height:64px;background:#13221c;color:#b9f0d0;border:1px solid #28443a;border-radius:10px;font:bold 20px "DejaVu Sans",sans-serif;text-align:left;padding:4px 14px}
+.big small{display:block;font-weight:normal;font-size:13px;color:#8aa89a}
+#note{min-height:90px;font-size:14px;line-height:1.35}
+#bar{display:flex;gap:6px}#bar button{flex:1;min-height:58px;background:#13221c;color:#cfe9d8;border:1px solid #28443a;border-radius:10px;font:bold 17px "DejaVu Sans",sans-serif}
+#text{flex:1;min-height:0;overflow:hidden;font:30px/1.3 "DejaVu Sans Mono",monospace;color:#bff0d2;word-break:break-all;display:flex;flex-direction:column;justify-content:flex-end}
+#stats{display:flex;gap:6px}#stats .card{flex:1}#stats b{display:block;font-size:24px}
+</style>
+<link rel=stylesheet href=/manet-theme.css><script src=/manet-theme.js defer></script>
+<h1>CW DECODER<small>RECEIVE ONLY &middot; radio audio &middot; never keys the radio</small></h1>
+<div class=card><span>TX-500MP</span><span id=tx>&hellip;</span><div id=freq>--.---</div></div>
+<div id=stats><div class=card><span>AUDIO</span><b id=au>&hellip;</b></div><div class=card><span>SPEED</span><b id=wpm>--</b></div><div class=card><span>TONE</span><b id=tone>--</b></div></div>
+<div class="card" id=text></div>
+<div class=card id=note>Tune a CW signal to about 600&ndash;800 Hz pitch, narrow filter. Decoding is best on clean signals; speed is an estimate. Text clears after 30 s of silence.</div>
+<div id=bar><button onclick="location.href='/'">HOME</button><button onclick="hist=''; $('text').textContent=''">CLEAR</button><button onclick="manetColor()">COLOR</button><button onclick="fetch('/open/close',{method:'POST'})">CLOSE</button></div>
+<script>
+const $=id=>document.getElementById(id);let hist='',last='';
+async function tick(){try{const s=await (await fetch('/cwstate')).json();
+ $('freq').textContent=s.freq?(s.freq/1e6).toFixed(3):'--.---';
+ const t=$('tx');t.textContent=s.ptt===0?'RX':s.ptt===1?'TRANSMITTING':'TX UNKNOWN';t.className=s.ptt===0?'ok':s.ptt===1?'bad':'warn';
+ const a=$('au');a.textContent=s.audio?'LIVE':'NONE';a.className=s.audio?'ok':'bad';
+ $('wpm').textContent=s.wpm?s.wpm+' wpm':'--';$('tone').textContent=s.tone?s.tone+' Hz':'--';
+ if(s.text&&s.text!==last){if(s.text.startsWith(last))hist+=s.text.slice(last.length);else hist+=' '+s.text;last=s.text;hist=hist.slice(-400)}
+ if(!s.text)last='';
+ $('text').textContent=hist}catch(e){$('tx').textContent='SCREEN SERVER STOPPED';$('tx').className='bad'}
+ setTimeout(tick,700)}
+tick();
+</script>
