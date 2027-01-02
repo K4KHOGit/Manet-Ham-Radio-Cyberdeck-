@@ -1,0 +1,18 @@
+/* MANET panel colours (same palette as the JS8 screen). Status lights keep their own ok/warn/bad colours. */
+:root,body.green{--fg:#39ff14;--dim:#1f8a0f;--line:#155c0a;--box:#030a02;--hi:#0f3d0a;--text:#c8ffc0}
+body.amber{--fg:#ffb000;--dim:#a06e00;--line:#5c4000;--box:#0a0700;--hi:#3d2a00;--text:#ffe2a0}
+body.red{--fg:#ff3b30;--dim:#99231c;--line:#521310;--box:#0a0202;--hi:#3a0c0a;--text:#ffc9c4}
+html,body{background:#000!important;color:var(--text)!important;font-family:"DejaVu Sans Mono",monospace!important}
+h1,#freq,.m,.big,#text{color:var(--fg)!important}
+h1 small,.card span,#g span,.m small,.big small,small{color:var(--dim)!important}
+.card,#g div,.m,.big,#bar button,#stats .card{background:var(--box)!important;border-color:var(--line)!important}
+#bar button,.big,.m{color:var(--fg)!important;border-color:var(--dim)!important}
+button:active{background:var(--hi)!important}
+/* DAY: outdoor sunlight, black on white like the Discovery+ screen */
+body.day{--fg:#000;--dim:#333;--line:#000;--box:#fff;--hi:#ffe08a;--text:#000}
+body.day,html:has(body.day){background:#fff!important}
+body.day .ok{color:#006b1f!important}body.day .warn{color:#8a5a00!important}body.day .bad{color:#b00000!important}
+body.day .card,body.day .box,body.day .s,body.day button{border-width:2px!important}
+body.day .s.you b,body.day .abc b{color:#000!important}
+body.day #wf,body.day #sp,body.day canvas{filter:none}
+#clk div{background:var(--box);border-color:var(--fg)}#clk span{color:var(--dim)}#clk b{color:var(--fg)}

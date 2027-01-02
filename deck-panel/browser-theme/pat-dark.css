@@ -1,0 +1,18 @@
+/* K4KHO Pat theme v2: MANET colours. Written by Bashiri. */
+:root { color-scheme: dark !important; }
+* { scrollbar-color: var(--m-dim) #000 !important; }
+html, body, div, span, p, td, th, tr, table, thead, tbody, li, ul, nav, header, footer, section,
+form, label, input, textarea, select, option, pre, code, .modal-content, .modal-header,
+.modal-body, .modal-footer, .navbar, .dropdown-menu, .list-group-item, .panel, .card, .well {
+  background-color: var(--m-box) !important; color: var(--m-text) !important; border-color: var(--m-line) !important;
+  font-family: "DejaVu Sans Mono", monospace !important;
+}
+a, a *, .btn, .btn *, .dropdown-item, .nav-link, th, h1, h2, h3, h4, h5, b, strong, .navbar-brand { color: var(--m-fg) !important; }
+.btn, button, input[type=button], input[type=submit] { background-color: var(--m-box) !important; border: 1px solid var(--m-dim) !important; border-radius: 7px !important; }
+.btn:hover, button:hover, .dropdown-item:hover { background-color: var(--m-hi) !important; }
+.navbar, .modal-header { border-bottom: 1px solid var(--m-fg) !important; }
+tbody tr:nth-child(even) td { background-color: var(--m-box) !important; }
+tbody tr:hover td, tr.active td, .active, .list-group-item.active { background-color: var(--m-hi) !important; }
+input, textarea, select { background-color: var(--m-box) !important; caret-color: var(--m-fg); }
+::placeholder { color: var(--m-dim) !important; }
+img, svg, video, canvas { background-color: transparent !important; }

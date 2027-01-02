@@ -1,0 +1,16 @@
+#!/bin/bash
+# winlink-split: Pat mailbox on the top half, XARA modem screen on the bottom half (labwc rules in rc.xml).
+# Each window has a title bar with a close button. "winlink-split close" closes both (XARA keeps running).
+export WAYLAND_DISPLAY=${WAYLAND_DISPLAY:-wayland-0} XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}
+pids(){ ps -eo pid=,args= | awk -v d="$1" '$2 ~ /chromium$/ && index($0, "--user-data-dir=" d) {print $1}'; }
+if [ "$1" = close ]; then
+  for d in "$HOME/.config/chromium-patui" "$HOME/.config/chromium-xaraui"; do p=$(pids "$d"); [ -n "$p" ] && kill $p; done
+  exit 0
+fi
+pgrep -x xara >/dev/null || { zenity --info --text="Start XARA first (Winlink page: START XARA)." 2>/dev/null; exit 1; }
+"$0" close; sleep 1
+setsid chromium --ozone-platform=wayland --user-data-dir="$HOME/.config/chromium-patui" --load-extension="$HOME/.config/pat-dark-theme" \
+  --app=http://127.0.0.1:8095/patgo --no-first-run --no-default-browser-check >/dev/null 2>&1 &
+sleep 2
+setsid chromium --ozone-platform=wayland --user-data-dir="$HOME/.config/chromium-xaraui" --load-extension="$HOME/.config/pat-dark-theme" \
+  --app=http://127.0.0.1:8095/xarago --no-first-run --no-default-browser-check >/dev/null 2>&1 &

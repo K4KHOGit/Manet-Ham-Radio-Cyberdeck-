@@ -1,0 +1,56 @@
+<!doctype html><meta charset=utf-8><title>MANET home</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;user-select:none}
+html,body{height:100%;overflow:hidden;background:#07100d;color:#cfe9d8;font:16px "DejaVu Sans",sans-serif}
+body{display:flex;flex-direction:column;gap:7px;padding:8px 10px}
+h1{font-size:22px;color:#b9f0d0}h1 small{display:block;font-size:13px;color:#8aa89a;font-weight:normal}
+.card,#g div,.m{background:#13221c;border:1px solid #28443a;border-radius:10px}
+#g{display:grid;grid-template-columns:1fr 1fr;gap:6px}#g div{padding:7px 10px;min-height:56px}
+#g span{font-size:12px;color:#8aa89a;font-weight:bold}#g b{display:block;font-size:18px}
+.ok{color:#7fe3a8}.warn{color:#ffc773}.bad{color:#ff8b7e}
+.card{padding:8px 12px}.card span{font-size:13px;color:#8aa89a;font-weight:bold}
+#freq{font:54px "DejaVu Sans Mono",monospace;color:#bff0d2}#tx{float:right;font-size:20px;font-weight:bold}
+#spec{display:block;width:100%;height:52px}
+#modes{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
+.m{flex:1;min-height:56px;text-align:left;padding:4px 14px;color:#b9f0d0;font:bold 22px "DejaVu Sans",sans-serif}
+.m small{display:block;font-weight:normal;font-size:13px;color:#8aa89a}
+#note{min-height:104px;font-size:14px;line-height:1.35}
+#bar{display:flex;gap:6px}#bar button{flex:1;min-height:58px;background:#13221c;color:#cfe9d8;border:1px solid #28443a;border-radius:10px;font:bold 17px "DejaVu Sans",sans-serif}
+#hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#clk{display:flex;gap:4px}#clk div{border:2px solid;border-radius:8px;padding:2px 8px;text-align:center}#clk span{display:block;font-size:11px;font-weight:bold}#clk b{font:bold 22px "DejaVu Sans Mono",monospace}
+</style>
+<link rel=stylesheet href=/manet-theme.css><script src=/manet-theme.js defer></script>
+<div id=hd><h1>K4KHO / MANET<small>live status</small></h1><div id=clk><div><span>LOCAL</span><b id=lt>--:--</b></div><div><span>UTC</span><b id=ut>--:--</b></div></div></div>
+<div id=g></div>
+<div class=card><span>TX-500MP</span><span id=tx>&hellip;</span><div id=freq>--.---</div><canvas id=spec width=192 height=40></canvas><span id=sys></span></div>
+<div id=modes></div>
+<div class=card id=note>Tap a light to see what it means.</div>
+<div id=bar><button onclick="location.href='/windows'">WINDOWS</button><button onclick="fetch('/open/close',{method:'POST'})">CLOSE</button><button onclick="manetColor()">COLOR</button></div>
+<script>
+const $=id=>document.getElementById(id),note=t=>$('note').textContent=t;
+const modes=[['FT8 · JTDX','JTDX touch panel: answer, CQ, halt, bands','ft8','/jtdx'],['JS8CALL','JS8 touch panel (starts JS8Call)','js8'],
+ ['CW','Morse decoder on radio audio (receive)',null,'/cw'],['CW SCRIPTS','SOTA, POTA, chase, phrases: reference',null,'/cwscript'],['LOG','Field log: SOTA / POTA contacts',null,'/log'],['WINLINK · XARA','Pat mailbox and XARA modem',null,'/winlink'],
+ ['GPS','Position, sky, map, weather','gps'],['MESH','Meshtastic dashboard','mesh']];
+async function openApp(a){note('Opening '+a+'…');try{const r=await (await fetch('/open/'+a,{method:'POST'})).json();note(r.msg);return r.ok}catch(e){note('Screen server not answering.');return false}}
+for(const [n,sub,app,url] of modes){const b=document.createElement('button');b.className='m';b.textContent=n;const s=document.createElement('small');s.textContent=sub;b.append(s);
+ b.onclick=async()=>{if(app&&!(await openApp(app)))return;if(url)setTimeout(()=>location.href=url,app?1500:0)};$('modes').append(b)}
+let lights=[];
+async function tick(){try{const s=await (await fetch('/health')).json();
+ if(s.lights){const g=$('g');if(g.children.length!==s.lights.length){g.textContent='';s.lights.forEach((l,i)=>{const d=document.createElement('div');d.innerHTML='<span></span><b></b>';d.onclick=()=>note(lights[i][0]+': '+lights[i][3]);g.append(d)})}
+  lights=s.lights;lights.forEach((l,i)=>{const [a,b]=g.children[i].children;a.textContent=l[0];b.textContent=l[2];b.className=l[1]})}
+ $('freq').textContent=s.freq?(s.freq/1e6).toFixed(3):'--.---';
+ const t=$('tx');t.textContent=s.ptt===0?'RX':s.ptt===1?'TRANSMITTING':'TX UNKNOWN';t.className=s.ptt===0?'ok':s.ptt===1?'bad':'warn';
+ $('sys').textContent='MHz · CPU '+(s.temp||'?')+'°C · '+new Date().toISOString().slice(11,16)+'Z · JTDX '+(s.jtdx?'on':'off')+' · JS8 '+(s.js8?'on':'off')+' · XARA '+(s.modem?'on':'off')}
+ catch(e){$('tx').textContent='SCREEN SERVER STOPPED';$('tx').className='bad'}
+ setTimeout(tick,1500)}
+function clk(){const d=new Date(),p=n=>String(n).padStart(2,'0');$('lt').textContent=p(d.getHours())+':'+p(d.getMinutes());$('ut').textContent=p(d.getUTCHours())+':'+p(d.getUTCMinutes())}
+clk();setInterval(clk,1000);
+tick();
+let after=0;const sc=$('spec').getContext('2d');
+async function spec(){try{const s=await (await fetch('/state?after='+after)).json();
+ sc.clearRect(0,0,192,40);
+ if(s.audio&&s.rows.length){after=s.rows[s.rows.length-1][0];const b=atob(s.rows[s.rows.length-1][1]);sc.fillStyle='#5fbf90';
+  for(let i=0;i<48;i++){let v=0;for(let k=0;k<8;k++)v=Math.max(v,b.charCodeAt(i*8+k));const h=1+v/255*39;sc.fillRect(i*4,40-h,3,h)}}}catch(e){sc.clearRect(0,0,192,40)}
+ setTimeout(spec,600)}
+spec();
+</script>

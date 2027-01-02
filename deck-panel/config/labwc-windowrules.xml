@@ -1,0 +1,9 @@
+<!-- Add inside <windowRules> in ~/.config/labwc/rc.xml, then run: labwc --reconfigure
+     The panel opens Pat and XARA through redirect URLs so each window gets its own identifier. -->
+<windowRule identifier="chrome-127.0.0.1__patgo-Default" serverDecoration="yes">
+  <action name="MoveTo" x="0" y="0"/><action name="ResizeTo" width="400" height="640"/>
+</windowRule>
+<windowRule identifier="chrome-127.0.0.1__xarago-Default" serverDecoration="yes">
+  <action name="MoveTo" x="0" y="640"/><action name="ResizeTo" width="400" height="640"/>
+</windowRule>
+<windowRule identifier="chrome-127.0.0.1__xarafull-Default" serverDecoration="yes"/>

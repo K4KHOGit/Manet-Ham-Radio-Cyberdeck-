@@ -1,0 +1,28 @@
+#!/bin/bash
+# jtdx-keys ACTION: press JTDX's own keyboard shortcuts for the touch panel, then return to the panel.
+#   cq      F4 (clear old QSO), Alt+6 (CQ message now), Alt+N (Enable Tx)
+#   cqmsg   F4, Alt+6 only (Enable Tx already on)
+#   enable  Alt+N (a toggle)      halt  Alt+H then Esc      monitor  Alt+M
+# Safety: keys are sent only after JTDX's main window is confirmed focused, never to another window.
+export WAYLAND_DISPLAY=${WAYLAND_DISPLAY:-wayland-0} XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}
+main=$(wlrctl toplevel list | grep -m1 '^jtdx: JTDX  by HF') || { echo "JTDX is not open"; exit 2; }
+title=${main#jtdx: }
+back=$(wlrctl toplevel list | grep -m1 '^chrome-127.0.0.1__jtdx-Default: ') ; back=${back#*: }
+case "$1" in
+  cq)      keys=(-k F4 -s 150 -M alt -k 6 -m alt -s 150 -M alt -k n -m alt) ;;
+  cqmsg)   keys=(-k F4 -s 150 -M alt -k 6 -m alt) ;;
+  enable)  keys=(-M alt -k n -m alt) ;;
+  halt)    keys=(-M alt -k h -m alt -s 100 -k Escape) ;;
+  monitor) keys=(-M alt -k m -m alt) ;;
+  *) echo "usage: jtdx-keys cq|enable|halt|monitor"; exit 1 ;;
+esac
+wlrctl toplevel focus "title:$title"
+for i in 1 2 3 4 5 6 7 8 9 10; do
+  wlrctl toplevel find "title:$title" state:focused && break; sleep 0.1
+done
+wlrctl toplevel find "title:$title" state:focused || { echo "JTDX did not take focus; no keys sent"; exit 3; }
+sleep 0.15
+wtype "${keys[@]}"
+sleep 0.4
+[ -n "$back" ] && wlrctl toplevel focus "title:$back"
+echo "sent $1"

@@ -1,0 +1,6 @@
+/* MANET palette, same as the JS8 screen. The class on <html> is set by manet-theme.js. */
+:root, html.manet-green { --m-fg:#39ff14; --m-dim:#1f8a0f; --m-line:#155c0a; --m-box:#030a02; --m-hi:#0f3d0a; --m-text:#c8ffc0; }
+html.manet-amber { --m-fg:#ffb000; --m-dim:#a06e00; --m-line:#5c4000; --m-box:#0a0700; --m-hi:#3d2a00; --m-text:#ffe2a0; }
+html.manet-red   { --m-fg:#ff3b30; --m-dim:#99231c; --m-line:#521310; --m-box:#0a0202; --m-hi:#3a0c0a; --m-text:#ffc9c4; }
+html.manet-day { --m-fg:#000; --m-dim:#444; --m-line:#000; --m-box:#fff; --m-hi:#ffe08a; --m-text:#000; }
+html.manet-day body, html.manet-day div, html.manet-day td, html.manet-day th, html.manet-day nav, html.manet-day header, html.manet-day section { background-color:#fff !important; }

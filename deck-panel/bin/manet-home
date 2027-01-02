@@ -1,0 +1,7 @@
+#!/bin/sh
+# Receive-only Home screen for the deck display. FT8 view is one tap away.
+export WAYLAND_DISPLAY=wayland-0 XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}
+ss -tln | grep -q '127.0.0.1:8095 ' || { setsid python3 "$HOME/manet/ft8-screen/serve.py" >/dev/null 2>&1 & sleep 2; }
+rm -rf "$HOME/.config/chromium-ft8/Default/Sessions"   # never restore the last page
+exec chromium --ozone-platform=wayland --user-data-dir="$HOME/.config/chromium-ft8" --app=http://127.0.0.1:8095/ \
+  --start-maximized --no-first-run --no-default-browser-check >/dev/null 2>&1

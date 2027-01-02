@@ -1,0 +1,58 @@
+<!doctype html><meta charset=utf-8><title>FT8 receive</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;user-select:none}
+html,body{height:100%;overflow:hidden;background:#05080a;color:#cfe9d8;font:16px "DejaVu Sans Mono",monospace}
+body{display:flex;flex-direction:column;gap:6px;padding:6px}
+.box{border:1px solid #1d4a38;border-radius:8px;background:#0a1210}
+#top{padding:6px 10px;text-align:center}#freq{font-size:46px;color:#8dffb4;letter-spacing:-2px}
+#st{display:flex;justify-content:space-between;font-size:14px}.bad{color:#ffb14a}.ok{color:#6dff9d}.tx{color:#ff5b5b}
+#scale{display:flex;justify-content:space-between;font-size:11px;color:#5d8b76}
+#wf{width:100%;height:230px;display:block;background:#000}
+#sp{width:100%;height:84px;display:block;background:#04100c;border-bottom:1px solid #1d4a38}
+#list{flex:1;min-height:0;overflow-y:auto;padding:4px}
+.d{display:flex;gap:6px;padding:5px 2px;border-bottom:1px solid #12261e;font-size:16px;white-space:nowrap}
+.d i{font-style:normal;color:#5d8b76;width:36px;text-align:right}.d u{text-decoration:none;color:#5d8b76;width:44px;text-align:right}
+.d.cq{background:#7a2f7a;color:#fff;font-weight:bold}.d.me{background:#b32020;color:#fff;font-weight:bold}.d.end{background:#1d4f8f;color:#fff}.d.rpt{background:#6b5200;color:#fff3c4}.d.grid{background:#14523a;color:#d6ffe8}.d.cq i,.d.cq u,.d.me i,.d.me u,.d.end i,.d.end u,.d.rpt i,.d.rpt u,.d.grid i,.d.grid u{color:#ddd}
+.p{background:#3a1205;color:#e8c9bd;font-size:12px;padding:3px 6px}
+#key{display:flex;gap:4px;font-size:11px}#key span{flex:1;text-align:center;border-radius:4px;padding:3px 0;color:#fff}
+#cyc{height:16px;background:#1d2f27;border-radius:8px;overflow:hidden}#cyc i{display:block;height:100%;width:0;background:#7fe3a8}
+#flt{display:flex;gap:6px}#flt button{min-height:52px;font-size:16px}#flt button.on{background:#1f7a4d;color:#fff;border-color:#8dffb4}
+button{width:100%;font:bold 18px "DejaVu Sans Mono",monospace;color:#cfe9d8;background:#10211b;border:1px solid #2e6b4f;border-radius:8px;min-height:56px}
+</style>
+<link rel=stylesheet href=/manet-theme.css><script src=/manet-theme.js defer></script>
+<div class="box" id=top><div id=freq>--.---.---</div><div id=st><span id=rx class=bad>starting&hellip;</span><span id=jt class=bad></span><span id=utc></span></div></div>
+<div id=cyc><i></i></div>
+<div class=box style="padding:4px"><div id=scale><span>0</span><span>500</span><span>1000</span><span>1500</span><span>2000</span><span>2500</span><span>3000</span></div>
+<canvas id=sp width=384 height=84></canvas><canvas id=wf width=384 height=230></canvas></div>
+<div id=key><span style="background:#7a2f7a">CQ</span><span style="background:#14523a">GRID</span><span style="background:#6b5200">REPORT</span><span style="background:#1d4f8f">73</span><span style="background:#b32020">MY CALL</span></div>
+<div id=flt><button class=on data-f=all>ALL</button><button data-f=cq>CQ</button><button data-f=me>MY CALL</button></div>
+<div class=box id=list></div>
+<button onclick="location.href='/'">HOME</button>
+<script>
+const $=id=>document.getElementById(id),cv=$('wf'),c=cv.getContext('2d'),sp=$('sp').getContext('2d');let avg=null;
+function spectrum(b){const s=atob(b);if(!avg)avg=new Float32Array(384);
+ sp.clearRect(0,0,384,84);sp.strokeStyle='#14362a';sp.beginPath();for(let k=1;k<6;k++){sp.moveTo(k*64,0);sp.lineTo(k*64,84)}sp.stroke();
+ sp.beginPath();sp.moveTo(0,84);for(let x=0;x<384;x++){avg[x]=avg[x]*.5+s.charCodeAt(x)*.5;sp.lineTo(x,82-avg[x]/255*78)}
+ sp.lineTo(383,84);sp.fillStyle='rgba(57,217,138,.28)';sp.fill();sp.strokeStyle='#8dffb4';sp.stroke()}
+let after=0,shown='',filter='all',last=[];
+for(const b of document.querySelectorAll('#flt button'))b.onclick=()=>{filter=b.dataset.f;for(const o of b.parentNode.children)o.classList.toggle('on',o===b);shown='';list(last)};
+setInterval(()=>{document.querySelector('#cyc i').style.width=(Date.now()%15000)/150+'%'},200);
+const col=v=>v<64?[0,0,v*2]:v<128?[0,(v-64)*3,128+(v-64)]:v<192?[(v-128)*4,192+(v-128),192-(v-128)*3]:[255,255-(v-192)*3,0];
+function row(b){const s=atob(b);c.drawImage(cv,0,1);const im=c.createImageData(384,1);
+ for(let x=0;x<384;x++){const k=col(s.charCodeAt(x));im.data.set([k[0],k[1],k[2],255],x*4)}c.putImageData(im,0,0)}
+function list(all){last=all;const d=all.filter(x=>filter==='cq'?/^CQ /.test(x.msg):filter==='me'?x.msg.includes('K4KHO'):true);const key=filter+JSON.stringify(d.slice(-1))+d.length;if(key===shown)return;shown=key;const L=$('list');L.textContent='';
+ if(!d.length){L.innerHTML='<div class=p>Nothing to show for this filter in the last 15 minutes.</div>';return}
+ let t='';for(const x of d.slice().reverse()){if(x.t!==t){t=x.t;const h=document.createElement('div');h.className='p';h.textContent=t.slice(0,2)+':'+t.slice(2,4)+':'+t.slice(4)+' UTC      dB   Hz';L.append(h)}
+  const e=document.createElement('div');e.className='d '+(x.msg.includes('K4KHO')?'me':/^CQ /.test(x.msg)?'cq':/ (RR73|RRR|73)$/.test(x.msg)?'end':/ R?[+-]\d\d$/.test(x.msg)?'rpt':/ [A-R]{2}\d\d$/.test(x.msg)?'grid':'');
+  for(const [tag,v] of [['i',x.db],['u',x.hz],['span',x.msg]]){const n=document.createElement(tag);n.textContent=v;e.append(n)}L.append(e)}}
+async function tick(){try{const s=await (await fetch('/state?after='+after)).json();
+  if(s.rows.length&&s.rows[0][0]<after)c.clearRect(0,0,384,230);
+  for(const [n,b] of s.rows){row(b);after=n}
+  if(s.rows.length)spectrum(s.rows[s.rows.length-1][1]);else if(!s.audio){sp.clearRect(0,0,384,84);avg=null}
+  $('freq').textContent=s.freq?(s.freq/1e6).toFixed(6).replace(/(\.\d{3})/,'$1.'):'NO RADIO';
+  const r=$('rx');r.textContent=s.ptt===1?'TRANSMITTING':!s.audio?'NO AUDIO':s.ptt===0?'RECEIVE':'RIG ?';r.className=s.ptt===1?'tx':s.audio&&s.ptt===0?'ok':'bad';
+  $('jt').textContent=s.jtdx?'JTDX ON':'JTDX OFF';$('jt').className=s.jtdx?'ok':'bad';list(s.decodes)}
+ catch(e){$('rx').textContent='SCREEN SERVER STOPPED';$('rx').className='bad'}
+ $('utc').textContent=new Date().toISOString().slice(11,19)+'Z';setTimeout(tick,500)}
+tick();
+</script>
