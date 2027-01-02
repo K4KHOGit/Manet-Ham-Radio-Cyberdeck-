@@ -288,6 +288,8 @@ LOGDIR = os.path.join(HOME, "manet/logs")
 BANDS = [(1.8, 2.0, "160m"), (3.5, 4.0, "80m"), (5.3, 5.41, "60m"), (7.0, 7.3, "40m"), (10.1, 10.15, "30m"), (14.0, 14.35, "20m"),
          (18.068, 18.168, "17m"), (21.0, 21.45, "15m"), (24.89, 24.99, "12m"), (28.0, 29.7, "10m"), (50, 54, "6m"),
          (144, 148, "2m"), (420, 450, "70cm")]
+SOTA_BAND = {"160m": "1.8MHz", "80m": "3.5MHz", "60m": "5MHz", "40m": "7MHz", "30m": "10MHz", "20m": "14MHz", "17m": "18MHz",
+             "15m": "21MHz", "12m": "24MHz", "10m": "28MHz", "6m": "50MHz", "2m": "144MHz", "70cm": "433MHz"}
 def band_of(hz):
     mhz = (hz or 0) / 1e6
     return next((b for lo, hi, b in BANDS if lo <= mhz <= hi), "")
@@ -314,23 +316,18 @@ def log_export(rows, day=None):
         for r in rows:
             if r["kind"] != "SOTA": continue
             f.write("V2,%s,%s,%s/%s/%s,%s,%s,%s,%s,%s,%s\n" % (r["me"], r["myref"], r["date"][6:], r["date"][4:6], r["date"][2:4],
-                    r["time"][:4], "%.3fMHz" % (r["freq"] / 1e6) if r["freq"] else r["band"], r["mode"], r["call"], r["ref"], r["note"]))
+                    r["time"][:4], "%.3fMHz" % (r["freq"] / 1e6) if r["freq"] else SOTA_BAND.get(r["band"], r["band"]), r["mode"], r["call"], r["ref"], r["note"]))
 def log_action(path, d):
     rows = log_load()
     if path == "/log/add":
         call = clean(d.get("call"), 14)
         if not re.fullmatch(r"[A-Z0-9/]{3,14}", call): return False, "Enter a callsign first."
         now = time.gmtime()
-        try: mhz = float(d.get("mhz") or 0)
-        except (TypeError, ValueError): mhz = 0
-        if d.get("src") == "manual":
-            hz = int(round(mhz * 1e6)) if 0.1 < mhz < 6000 else 0
-            if not hz and not clean(d.get("band"), 5): return False, "Enter a frequency or pick a band."
-        else:
-            hz = state["freq"] or 0
-            if not hz: return False, "No frequency from the TX-500. Tap SOURCE to switch to MANUAL."
+        band = clean(d.get("band"), 5).lower()
+        if band not in [x[2] for x in BANDS]: return False, "Tap the band first."
+        hz = state["freq"] if state["freq"] and band_of(state["freq"]) == band else 0   # exact freq only if the TX-500 is on that band
         r = {"id": int(time.time() * 1000), "date": time.strftime("%Y%m%d", now), "time": time.strftime("%H%M%S", now),
-             "call": call, "freq": hz, "band": band_of(hz) or clean(d.get("band"), 5).lower(), "rig": clean(d.get("rig"), 12), "mode": clean(d.get("mode"), 6) or "CW",
+             "call": call, "freq": hz, "band": band, "rig": "TX500" if hz else "", "mode": clean(d.get("mode"), 6) or "CW",
              "sent": clean(d.get("sent"), 3) or "599", "rcvd": clean(d.get("rcvd"), 3) or "599", "kind": clean(d.get("kind"), 5) or "SOTA",
              "myref": clean(d.get("myref"), 16), "ref": clean(d.get("ref"), 16), "me": clean(d.get("me"), 12) or "K4KHO",
              "note": clean(d.get("note"), 40, r"[^A-Z0-9/\-.+ ?]")}

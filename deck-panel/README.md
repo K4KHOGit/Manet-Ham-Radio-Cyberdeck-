@@ -13,7 +13,7 @@ Nothing listens on the network: every address is localhost.
 | JS8 | Separate panel on port 8096 (not in this folder yet) | Yes, through JS8Call |
 | CW `/cw` | Morse decoder on the radio audio (decoder from the Discovery+ project) | No |
 | CW scripts `/cwscript` | SOTA, chase, POTA, ragchew, phrases, prosigns and alphabet, each letter with its dits and dahs | No |
-| Log `/log` | SOTA / POTA / general log. Frequency from the TX-500, or MANUAL (type MHz or tap a band, 160 m to 70 cm) for any other radio. Writes ADIF and SOTA CSV v2 per UTC day | No |
+| Log `/log` | SOTA / POTA / general log. Band buttons 160 m to 70 cm for any radio (exact frequency added when the TX-500 is on that band). Writes ADIF and SOTA CSV v2 per UTC day | No |
 | Winlink / XARA `/winlink` | Pat and XARA status, start, stop, split view (Pat top half, XARA bottom half) | Only when Pat connects |
 | Windows `/windows` | Every open window: tap to bring it to the front, close with two taps | No |
 
